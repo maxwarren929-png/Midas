@@ -53,6 +53,24 @@ replays the campaign: the wealth race, the referee's verdict, daily holdings, an
 the family tree of brains. Results and limits are in
 [reports/V4_FORGE.md](reports/V4_FORGE.md).
 
+With `doubt = true` the hive holds the basket unless its proving days give evidence
+for it. That signal is real but costly, so it is off by default.
+
+## The Terrarium
+
+`midas-terrarium` is a closed market made only of its inhabitants. Creatures own
+four plants, live on the fruit, trade, split when rich, and starve when poor. Every
+price comes from their trades. Open `reports/terrarium/index.html` to watch it run
+live from the same Rust code.
+
+```bash
+cargo run --release -p midas-terrarium -- grow --seed 1 --years 100
+```
+
+Copies without mutation always died out. Newcomers who buy the rise broke the
+market. A trained hive beat the basket only while it was too small to move prices.
+Details and limits are in [reports/V5_TERRARIUM.md](reports/V5_TERRARIUM.md).
+
 ## Timing and data contract
 
 Data uses a long-form canonical schema: `date, asset, open, high, low, close, adjusted_close, volume`. CSV and Parquet are loaded through Polars. `adjusted_close` must equal raw close within the configured tolerance; arbitrary provider back-adjustment is rejected and never used for features. In `reject` corporate-action mode, declared actions and likely undeclared discontinuities are fatal. In `explicit_events` mode, canonical split and cash-dividend records may be supplied separately. Raw closes are the execution and valuation source of truth. A point-in-time feature series multiplies each raw close by only split ratios whose event date is on or before that feature date; dividends are never folded into prices. At the beginning of `t+1`, before opening orders, each declared event on that date is applied once: splits multiply quantity and divide average entry price, while dividends credit cash by the held quantity times the declared amount. Holdings are valued at raw closes after the event. If a split and dividend share a date, the canonical order is split first and dividend second (the dividend amount is per post-split share).

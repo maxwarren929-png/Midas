@@ -2,6 +2,7 @@
 """Answer the questions fixed in experiments/terrarium/README.md."""
 
 import csv
+import math
 import random
 import statistics
 from collections import defaultdict
@@ -102,19 +103,22 @@ def release() -> None:
     shares = sorted(next(iter(worlds.values())))
     small = shares[0]
     print("\n## What is an edge worth once it moves prices?\n")
-    print("Yearly log growth. The last column is the measure fixed beforehand. It "
-          "flatters the basket,\nwhich rebalances on paper at prices the hive is moving.\n")
+    print("Growth is a year's, from mean log growth. Leads are yearly differences in log "
+          "growth.\nThe last column is the measure fixed beforehand. It flatters the basket, "
+          "which\nrebalances on paper at prices the hive is moving.\n")
     print("| Share of all wealth | Hive's own growth | Against the basket in the untouched world "
           "| Worlds ahead | Against the basket at the moved prices |\n|---|---:|---:|---:|---:|")
     for share in shares:
         own = [world[share]["hive"] for world in worlds.values()]
         lead = [world[share]["hive"] - world[small]["basket"] for world in worlds.values()]
         fixed = [world[share]["hive"] - world[share]["basket"] for world in worlds.values()]
-        print(f"| {100 * share:g}% | {100 * statistics.mean(own):+.1f}% | {percent(interval(lead))} | "
+        print(f"| {100 * share:g}% | {100 * math.expm1(statistics.mean(own)):+.1f}% | {percent(interval(lead))} | "
               f"{sum(v > 0 for v in lead)} of {len(lead)} | {percent(interval(fixed))} |")
     for share in shares[1:]:
         lost = [world[share]["hive"] - world[small]["hive"] for world in worlds.values()]
         print(f"\nOwn growth at {100 * share:g}% against unnoticed: {percent(interval(lost))}")
+    even = [world[small]["basket"] for world in worlds.values()]
+    print(f"\nThe basket in the untouched world: {100 * math.expm1(statistics.mean(even)):+.1f}%")
     ranks = [world[small]["ahead_of_untrained"] for world in worlds.values()]
     print(f"\nIt beats at least 95% of untrained brains in {sum(v >= 0.95 for v in ranks)} of {len(ranks)} worlds.")
     print("\nUnnoticed lead, by how far `conviction` would have trusted the hive (looked at afterwards):")

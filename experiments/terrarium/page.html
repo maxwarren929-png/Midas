@@ -47,10 +47,11 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:10px 0 10px 14px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:600;color:var(--soft)}td small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
 .note{color:var(--soft);font-size:15px;margin-top:14px}
 .bars{display:grid;gap:12px;margin-top:18px}.bars>div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px;align-items:center}
-.track{position:relative;height:30px}.track i{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--fruit)}.track i.neg{background:#7fb0f0}.track b{position:absolute;top:2px;font-weight:600;white-space:nowrap}.track:before{content:"";position:absolute;left:var(--zero);top:-6px;bottom:-6px;width:1px;background:var(--soft)}
+.track{position:relative;height:30px}.track i{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--fruit)}.track i.neg{background:#7fb0f0}.track b{position:absolute;top:0;line-height:30px;font-weight:600;white-space:nowrap}.track:before{content:"";position:absolute;left:var(--zero);top:-6px;bottom:-6px;width:1px;background:var(--soft)}
 .big2{font:700 clamp(38px,6vw,60px)/1 Gabarito,sans-serif;color:var(--fruit);display:block;margin-bottom:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:26px}.three h3{font-size:22px}.three p{color:var(--soft);font-size:15px;margin-top:16px}.three .bars>div{grid-template-columns:minmax(0,104px) minmax(0,1fr);font-size:15px;line-height:1.2}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}
-@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.cols,.top{grid-template-columns:minmax(0,1fr)}.gap{display:none}}
+@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.cols,.top,.three{grid-template-columns:minmax(0,1fr)}.gap{display:none}}
 @media(max-width:460px){.who{grid-template-columns:minmax(0,1fr);gap:12px}.bars>div{grid-template-columns:minmax(0,96px) minmax(0,1fr)}button{padding:8px 14px}}
 </style>
 </head>
@@ -79,9 +80,9 @@ th,td{text-align:right;padding:10px 0 10px 14px;border-bottom:1px solid var(--li
 </div></section>
 
 <section class="band dark"><div class="in cols">
-  <div><h2>It behaves like a market</h2>
-  <p>Nobody programmed crashes, fat tails, or nervous spells. The table compares the last ten years in your tank with the S&amp;P 500 fund SPY.</p>
-  <p class="note">The climate was picked by hand from about a dozen so that prices would be lively. The creatures are far more predictable from one day to the next than a real market, and their crashes go deeper.</p></div>
+  <div><h2>How like a real market is it?</h2>
+  <p>Nobody programmed crashes, fat tails, or nervous spells, yet they appear. The table compares the last ten years in your tank with the last ten of SPY, the S&amp;P 500 fund.</p>
+  <p class="note">The climate was picked by hand from nine so that prices would be lively. Echo is the biggest difference: one day here usually carries into the next, and in a real market it hardly does. Crashes here also go deeper.</p></div>
   <div><table><thead><tr><th>Daily prices</th><th>This tank</th><th>SPY</th></tr></thead><tbody id="facts"></tbody></table>
   <p class="note" id="books"></p></div>
 </div></section>
@@ -139,7 +140,7 @@ c.r=(3.2+5.2*Math.sqrt(v[o+3]/2))*Math.min(1,.4+c.age/14)*(W<600?.8:1);c.k=v[o+5
 beast(g,c.k,c.x+(still||!playing?0:Math.sin(t*2+a*40)*1.6),c.y+(still||!playing?0:Math.cos(t*1.7+b*40)*1.6),c.r,t,c.face)}
 for(const id of beasts.keys())if(!seen.has(id))beasts.delete(id);
 const p=picked!==null&&beasts.get(picked);if(p){g.strokeStyle=dark;g.lineWidth=2.5;g.beginPath();g.arc(p.x,p.y,p.r+6,0,7);g.stroke();card(p,W)}else $('card').style.display='none';
-g.fillStyle=dark;g.textAlign='left';g.font='700 22px Gabarito,sans-serif';g.fillText('Year '+Math.floor(V.day/252),20,34);g.font='15px Figtree,sans-serif';g.fillText(`${live} creatures from ${V.lines} settlers`,20,55);
+g.fillStyle=dark;g.textAlign='left';g.font='700 22px Gabarito,sans-serif';g.fillText('Year '+Math.floor(V.day/252),20,34);g.font='15px Figtree,sans-serif';g.fillText(`${live} creatures in ${V.lines} ${V.lines===1?"family":"families"}`,20,55);
 g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(W-15,30);g.lineTo(W-15,F*.55);g.stroke();g.beginPath();g.moveTo(W-15,F*.62);g.lineTo(W-15,F*.68);g.stroke()}
 function card(c,W){const e=$('card'),[wealth,inv,gen,held,home]=c.d;e.innerHTML=`<b>${KINDS[c.k][0].slice(0,-1)}</b><br>${KINDS[c.k][2]}<br>Wealth ${wealth.toFixed(2)}, ${Math.round(inv*100)}% in plants<br>${Math.round(gen)} splits from its settler`;e.style.display='block';const b=e.offsetWidth;e.style.left=Math.max(8,Math.min(W-b-8,c.x+14))+'px';e.style.top=Math.max(8,c.y-e.offsetHeight-14)+'px'}
 
@@ -168,7 +169,7 @@ const say=t=>$('say').textContent=t,mark=t=>marks.push({y:V.day/252,t});
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'};
 const pace=s=>{speed=s;document.querySelectorAll('#speed button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s))};
 document.querySelectorAll('#speed button').forEach(b=>b.onclick=()=>pace(+b.dataset.s));pace(8);
-$('mut').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Evolution is on':'Evolution is off';w.mutate(on?1:0);mark(on?'evolution on':'evolution off');say(on?'Children differ from their parents again.':'Children are now exact copies. Set the speed to Years and watch the number of settlers’ lines fall.')};
+$('mut').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Evolution is on':'Evolution is off';w.mutate(on?1:0);mark(on?'evolution on':'evolution off');say(on?'Children differ from their parents again.':'Children are now exact copies. Set the speed to Years and watch the number of families fall to one.')};
 $('plague').onclick=()=>{w.plague(.5);vital();mark('plague');say('Half of the creatures died. The rest share what they left.')};
 $('blight').onclick=()=>{w.blight(.33);vital();mark('blight');say('Crops fell to a third. They recover over about two years.')};
 $('invade').onclick=()=>{w.invade(0,.25);vital();mark('invasion');say('A swarm that buys whatever is rising arrived with a quarter of all wealth.')};

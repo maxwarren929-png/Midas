@@ -1,7 +1,7 @@
 # Terrarium experiments
 
 Written and committed before the runs below. While building the Terrarium I
-looked at worlds 1 to 4 and at about a dozen climates, and picked the climate by
+looked at worlds 1 to 4 and at nine climates, and picked the climate by
 hand for lively prices. The runs use only worlds I have not looked at.
 
 | Question | Run | What counts |

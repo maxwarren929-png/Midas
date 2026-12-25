@@ -1,0 +1,9 @@
+# prompt3b.toml with doubt switched on. The hive then holds the basket throughout.
+# learn on the training split only, freeze, then trade validation and test.
+base = "configs/prompt6/combined-ppo.toml"
+learn_from = "2010-01-04"
+blind_from = ["2014-11-03"]
+blind_until = "2016-11-25"
+seeds = [41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+
+doubt = true
