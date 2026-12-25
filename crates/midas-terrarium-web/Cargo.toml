@@ -1,0 +1,12 @@
+[package]
+name = "midas-terrarium-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A thin WebAssembly shell around midas-terrarium"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+midas-terrarium = { path = "../midas-terrarium" }

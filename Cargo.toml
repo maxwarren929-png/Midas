@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/midas-core", "crates/midas-cli", "crates/midas-forge"]
+members = ["crates/midas-core", "crates/midas-cli", "crates/midas-forge", "crates/midas-terrarium", "crates/midas-terrarium-web"]
 resolver = "2"
 
 [workspace.package]
@@ -33,3 +33,11 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [profile.release]
 lto = "thin"
+
+# The Terrarium's browser build: `experiments/terrarium/build_page.py`.
+[profile.web]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

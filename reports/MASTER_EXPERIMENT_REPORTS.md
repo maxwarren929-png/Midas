@@ -1,4 +1,13 @@
 # Midas Master Experimental Research Report
+
+> **Correction, 2026-12-25.** The +72.15% "all-time record" below is real but does
+> not show skill. Over the same days, with the same costs, holding all twenty
+> assets equally returns **+79.0%** with a smaller drawdown. Three other seeds of
+> the same agent return 7.5%, 24.5%, and 10.3%. V11's 50% trade size was never
+> applied, V12's evolution was switched off, and V15's extra passes trained
+> nothing. The text below is kept as it was written. The audit is in
+> [V4_FORGE.md](V4_FORGE.md).
+
 **Project:** Midas Quantitative Reinforcement Learning & Artificial Life Market Engine  
 **Author / Pairing Session:** Antigravity & User  
 **Date:** August 2026  
@@ -311,6 +320,8 @@ Full 16-Asset Macro Basket spanning **2015 to 2026 (2,921 daily bars)**:
 
 ## 13. Matrix V11: Hyper-Alpha 64-Unit Deep GRU & Distilled High-Signal Benchmark
 
+> **Corrected 2026-12-25:** the +72.15% below trails an equal holding of the same assets (+79.0%), and the 50% trade size described here was never applied. See the note at the top.
+
 ### Setup
 * **Universe:** 20 Assets (`SOXL`, `TQQQ`, `UPRO`, `SQQQ`, `SPXU`, `AMD`, `META`, `TSLA`, `PLTR`, `NVDA`, `BTC`, `GLD`, `SLV`, etc.)
 * **Distilled High-Signal Features (60 Clean Inputs):** Pruned the 340 noisy inputs down to `Return 20/60/120`, `Vol 20`, `SMA 50/200`, and `RS 20`.
@@ -377,6 +388,8 @@ Stress-test the exact Matrix V11 20-asset models across the 3 most violent marke
 
 ## 15. Matrix V12: Genetic Trading Cadence & Evolvable Churn Sweep
 
+> **Corrected 2026-12-25:** evolution was switched off in this run, so it repeats V11. See the note at the top.
+
 ### Setup
 * **Universe:** 20 Assets (`SOXL`, `TQQQ`, `UPRO`, `SQQQ`, `SPXU`, `AMD`, `META`, `TSLA`, `PLTR`, `NVDA`, `BTC`, `GLD`, `SLV`, etc.)
 * **Genetic Evolution of Trading Frequency:** Instead of fixed trading rules, the agents' `turnover_sensitivity`, `drawdown_sensitivity`, `maximum_allocation`, and `action_temperature` were unlocked as **evolvable chromosomes**.
@@ -417,6 +430,8 @@ Stress-test the exact Matrix V11 20-asset models across the 3 most violent marke
 
 ## 17. Matrix V15: Training Depth & Epoch Intensity Sweep (Camber Cloud Execution)
 
+> **Corrected 2026-12-25:** the extra curriculum passes resumed a finished run and trained nothing. The identical results are one checkpoint. See the note at the top.
+
 ### Setup
 * **Execution Platform:** 100% Camber Cloud Cluster (`stash://kohosting/projects/midas/`)
 * **Objective:** Test if increasing PPO optimization epochs (4 vs 8 vs 16) or multi-pass curriculum improves alpha or causes overfitting.
@@ -437,6 +452,8 @@ Stress-test the exact Matrix V11 20-asset models across the 3 most violent marke
 ---
 
 ## 18. Final Champion Scorecard & Deployable Architectures
+
+> **Corrected 2026-12-25:** the first entry trails an equal holding of the same assets (+79.0%, drawdown 20.5%). See the note at the top.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐

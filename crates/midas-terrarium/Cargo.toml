@@ -1,0 +1,10 @@
+[package]
+name = "midas-terrarium"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A closed artificial-life economy whose prices are made only by its inhabitants"
+
+[dependencies]
+# Its results are the same on every platform, unlike the system's own.
+libm.workspace = true

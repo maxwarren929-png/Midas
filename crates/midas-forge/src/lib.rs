@@ -8,6 +8,7 @@
 //! * [`arena`]: scoring in the canonical `midas-core` engine.
 //! * [`campaign`] and [`stats`]: walk-forward runs and the verdict on them.
 //! * [`control`]: laboratory markets whose right answer is known.
+//! * [`release`]: a trained hive trading in a market that reacts to it.
 //! * [`observatory`]: a self-contained visual replay.
 
 pub mod arena;
@@ -20,4 +21,5 @@ pub mod net;
 pub mod observatory;
 pub mod panel;
 pub mod portfolio;
+pub mod release;
 pub mod stats;

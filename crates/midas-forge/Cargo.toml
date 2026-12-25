@@ -13,6 +13,7 @@ clap.workspace = true
 libm.workspace = true
 matrixmultiply.workspace = true
 midas-core = { path = "../midas-core" }
+midas-terrarium = { path = "../midas-terrarium" }
 rand.workspace = true
 rand_chacha.workspace = true
 rand_distr.workspace = true

@@ -11,6 +11,7 @@ use midas_forge::{
     evolve::EvolutionConfig,
     observatory,
     panel::Panel,
+    release::{self, ReleaseConfig},
 };
 use std::{
     collections::BTreeMap,
@@ -68,6 +69,19 @@ enum Command {
         #[arg(long)]
         doubt: bool,
     },
+    /// Train hives on Terrarium worlds, then let them trade there at growing
+    /// size.
+    Release {
+        #[arg(long, default_value_t = 4)]
+        worlds: u64,
+        /// Years each world lives before the hive starts to watch it.
+        #[arg(long, default_value_t = 100)]
+        age: usize,
+        #[arg(long, default_value_t = 1)]
+        first_seed: u64,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
     /// List bars in a dataset that were filled in rather than traded.
     Audit {
         #[arg(long)]
@@ -98,6 +112,12 @@ fn main() -> Result<()> {
             out,
             doubt,
         } => suite(&base, &manifests, &seeds, &out, doubt),
+        Command::Release {
+            worlds,
+            age,
+            first_seed,
+            out,
+        } => release(first_seed..first_seed + worlds, age, out.as_deref()),
         Command::Audit { base } => audit(&base),
         Command::Observatory { dispatch, out } => {
             let dispatch: Dispatch = serde_json::from_str(&fs::read_to_string(&dispatch)?)
@@ -326,6 +346,39 @@ fn suite(base: &Path, manifests: &Path, seeds: &[u64], out: &Path, doubt: bool) 
             );
         }
         // Written as it goes, so an interrupted suite keeps its results.
+        fs::write(out, lines.join("\n") + "\n")?;
+    }
+    Ok(())
+}
+
+fn release(seeds: std::ops::Range<u64>, age: usize, out: Option<&Path>) -> Result<()> {
+    let config = ReleaseConfig {
+        age,
+        ..ReleaseConfig::default()
+    };
+    let mut lines = vec!["seed,age,share,hive,basket,conviction,ahead_of_untrained".to_owned()];
+    for seed in seeds {
+        let release = release::release(&config, seed)?;
+        let lead = |outing: &release::Outing| outing.hive - outing.basket;
+        let rank = midas_forge::stats::percentile(lead(&release.outings[0]), &release.untrained);
+        let leads = release
+            .outings
+            .iter()
+            .map(|outing| format!("{:+6.1}%", 100.0 * lead(outing)))
+            .collect::<Vec<_>>();
+        println!(
+            "world {seed:>3}: lead over the basket {}  beats {:.0}% of untrained",
+            leads.join(" "),
+            100.0 * rank
+        );
+        lines.extend(release.outings.iter().map(|outing| {
+            format!(
+                "{seed},{age},{},{:.6},{:.6},{:.4},{rank:.4}",
+                outing.share, outing.hive, outing.basket, release.conviction
+            )
+        }));
+    }
+    if let Some(out) = out {
         fs::write(out, lines.join("\n") + "\n")?;
     }
     Ok(())
