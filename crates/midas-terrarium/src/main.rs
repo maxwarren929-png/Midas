@@ -23,7 +23,7 @@ const HELP: &str = "usage:
   midas-terrarium grow --seed N --years N --out FILE [--mutation X]
       Live for some years and write a yearly census.
   midas-terrarium evolution --worlds N --first-seed N --years N --out FILE
-      Compare worlds with and without inherited change.
+      Compare worlds with and without mutation and strangers.
   midas-terrarium invasion --worlds N --first-seed N --years AGE --out FILE
       Hand a quarter of all wealth to each kind of newcomer.
   midas-terrarium digest --seed N --years N
@@ -188,21 +188,30 @@ fn spread<Job: Sync>(jobs: &[Job], work: impl Fn(&Job) -> String + Sync) -> io::
 }
 
 fn evolution(worlds: Range<u64>, years: usize, out: Option<String>) -> io::Result<()> {
+    // Children that differ, and strangers now and then; children that differ but
+    // no strangers; neither.
+    let arms = [
+        ("both", 1.0, 0.02),
+        ("mutation", 1.0, 0.0),
+        ("neither", 0.0, 0.0),
+    ];
     let jobs = worlds
-        .flat_map(|seed| [(seed, 1.0), (seed, 0.0)])
+        .flat_map(|seed| arms.map(|arm| (seed, arm)))
         .collect::<Vec<_>>();
-    let text = spread(&jobs, |(seed, mutation)| {
+    let text = spread(&jobs, |(seed, (arm, mutation, strangers))| {
         let climate = Climate {
             mutation: *mutation,
+            strangers: *strangers,
             ..Climate::default()
         };
         let mut world = World::new(climate, SETTLERS, *seed);
         (1..=years).fold(String::new(), |mut text, year| {
-            let _ = writeln!(text, "{seed},{mutation},{year},{}", row(&live(&mut world)));
+            let now = row(&live(&mut world));
+            let _ = writeln!(text, "{seed},{arm},{year},{},{now}", world.extinctions);
             text
         })
     })?;
-    save(out, &(header("seed,mutation,year") + &text))
+    save(out, &(header("seed,arm,year,extinctions") + &text))
 }
 
 /// Give a quarter of all wealth to each kind of newcomer in turn, in the same

@@ -19,3 +19,21 @@ rustup target add wasm32-unknown-unknown
 experiments/terrarium/build_page.py # writes reports/terrarium/index.html
 node experiments/terrarium/check_browser.mjs
 ```
+
+## Added after the first results
+
+**Does doubt work where there is something to find?** On 128 synthetic markets
+where no learner showed skill, `conviction` changed nothing. In the 24 worlds
+above it separated good hives from poor ones: trusted hives (conviction above
+zero) led the basket by 12.0% a year, the others by 1.1%. That was noticed
+afterwards, so it is tested again here, written down before the run.
+
+- 48 new worlds, seeds 401 to 448, traded only at the unnoticed size.
+- The claim holds if trusted hives lead by more than distrusted ones and a 95%
+  bootstrap interval for the difference in means, over worlds within each group,
+  excludes zero.
+
+**Is it mutation, or strangers?** Switching mutation off also stopped the 2% of
+births that bring in unrelated newcomers. The first question was therefore rerun
+on the same 24 worlds with a third arm, mutation without strangers, and with
+complete extinctions counted directly.

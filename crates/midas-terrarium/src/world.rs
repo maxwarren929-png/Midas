@@ -151,6 +151,8 @@ pub struct World {
     pub ledger: Ledger,
     pub births: u64,
     pub deaths: u64,
+    /// Times everyone died and strangers had to start again.
+    pub extinctions: u64,
     /// Market calls so far.
     pub now: u64,
     /// Notional traded at the last call.
@@ -180,6 +182,7 @@ impl World {
             },
             births: 0,
             deaths: 0,
+            extinctions: 0,
             now: 0,
             traded: [0.0; PLANTS],
             plants: [(); PLANTS].map(|()| Plant {
@@ -490,6 +493,7 @@ impl World {
             ));
         }
         self.births += COLONISTS as u64;
+        self.extinctions += 1;
     }
 
     /// Kill each creature with this chance. Its remains feed the others.

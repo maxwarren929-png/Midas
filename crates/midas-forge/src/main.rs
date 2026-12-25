@@ -79,6 +79,9 @@ enum Command {
         age: usize,
         #[arg(long, default_value_t = 1)]
         first_seed: u64,
+        /// Trade only at a size that moves no price.
+        #[arg(long)]
+        unnoticed: bool,
         #[arg(long)]
         out: Option<PathBuf>,
     },
@@ -116,8 +119,14 @@ fn main() -> Result<()> {
             worlds,
             age,
             first_seed,
+            unnoticed,
             out,
-        } => release(first_seed..first_seed + worlds, age, out.as_deref()),
+        } => release(
+            first_seed..first_seed + worlds,
+            age,
+            unnoticed,
+            out.as_deref(),
+        ),
         Command::Audit { base } => audit(&base),
         Command::Observatory { dispatch, out } => {
             let dispatch: Dispatch = serde_json::from_str(&fs::read_to_string(&dispatch)?)
@@ -351,11 +360,19 @@ fn suite(base: &Path, manifests: &Path, seeds: &[u64], out: &Path, doubt: bool) 
     Ok(())
 }
 
-fn release(seeds: std::ops::Range<u64>, age: usize, out: Option<&Path>) -> Result<()> {
-    let config = ReleaseConfig {
+fn release(
+    seeds: std::ops::Range<u64>,
+    age: usize,
+    unnoticed: bool,
+    out: Option<&Path>,
+) -> Result<()> {
+    let mut config = ReleaseConfig {
         age,
         ..ReleaseConfig::default()
     };
+    if unnoticed {
+        config.shares.truncate(1);
+    }
     let mut lines = vec!["seed,age,share,hive,basket,conviction,ahead_of_untrained".to_owned()];
     for seed in seeds {
         let release = release::release(&config, seed)?;
