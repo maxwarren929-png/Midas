@@ -117,7 +117,8 @@ impl SimulationEngine {
                 crate::brain::PolicyBlueprint::Cash
                 | crate::brain::PolicyBlueprint::EqualWeight
                 | crate::brain::PolicyBlueprint::BuyAndHold { .. }
-                | crate::brain::PolicyBlueprint::Momentum { .. } => None,
+                | crate::brain::PolicyBlueprint::Momentum { .. }
+                | crate::brain::PolicyBlueprint::External { .. } => None,
             };
             let action_context = ActionValidationContext {
                 asset_count: self.data.assets.len(),

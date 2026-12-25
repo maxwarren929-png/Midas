@@ -2546,12 +2546,33 @@ dependencies = [
  "rand 0.8.6",
  "rand_chacha 0.3.1",
  "rand_distr 0.4.3",
+ "rayon",
  "serde",
  "serde_json",
  "tempfile",
  "thiserror 2.0.18",
  "toml 0.8.23",
  "tracing",
+]
+
+[[package]]
+name = "midas-forge"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "blake3",
+ "chrono",
+ "clap",
+ "libm",
+ "matrixmultiply",
+ "midas-core",
+ "rand 0.8.6",
+ "rand_chacha 0.3.1",
+ "rand_distr 0.4.3",
+ "rayon",
+ "serde",
+ "serde_json",
+ "toml 0.8.23",
 ]
 
 [[package]]

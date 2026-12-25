@@ -12,6 +12,7 @@ pub mod replacement;
 pub mod reward;
 pub mod seed;
 pub mod simulation;
+pub mod threads;
 
 use serde::{Deserialize, Serialize};
 use std::fmt;

@@ -26,6 +26,12 @@ pub enum PolicyBlueprint {
         signal_indices: Vec<usize>,
         minimum_signal_bits: u32,
     },
+    /// A policy implemented outside this crate and supplied by a custom
+    /// `AgentFactory`. It is held to the same validation, execution, and
+    /// accounting rules as every built-in policy.
+    External {
+        name: String,
+    },
 }
 pub struct PolicyContext<'a> {
     pub tradable: &'a [bool],
@@ -108,6 +114,11 @@ pub enum PolicySnapshot {
     Momentum {
         signal_indices: Vec<usize>,
         minimum_signal: f32,
+    },
+    /// Opaque state owned by an external policy implementation.
+    External {
+        name: String,
+        state: Vec<u8>,
     },
 }
 

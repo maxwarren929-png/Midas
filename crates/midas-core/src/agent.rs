@@ -169,6 +169,11 @@ impl StandardAgentFactory {
                 signal_indices.clone(),
                 f32::from_bits(*minimum_signal_bits),
             )),
+            PolicyBlueprint::External { name } => {
+                return Err(MidasError::Policy(format!(
+                    "external policy {name} must be spawned by its own agent factory"
+                )));
+            }
         })
     }
     fn build_learning(
@@ -320,6 +325,11 @@ impl AgentFactory for StandardAgentFactory {
                 signal_indices,
                 minimum_signal,
             } => Box::new(MomentumPolicy::new(signal_indices, minimum_signal)),
+            PolicySnapshot::External { name, .. } => {
+                return Err(MidasError::Checkpoint(format!(
+                    "external policy {name} must be restored by its own agent factory"
+                )));
+            }
         };
         let learning = self.build_learning(
             &policy.policy_blueprint(),

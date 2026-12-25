@@ -212,8 +212,12 @@ fn force_learning_rate(config: &mut Config, learning_rate: f32) {
 }
 
 fn main() -> Result<()> {
-    let started = Instant::now();
     let args = Args::parse();
+    midas_core::threads::inside_pool(|| run(args))?
+}
+
+fn run(args: Args) -> Result<()> {
+    let started = Instant::now();
     let mut config = Config::load(&args.config)?;
     if let Some(population_size) = args.population_size {
         config.simulation.population_size = population_size;

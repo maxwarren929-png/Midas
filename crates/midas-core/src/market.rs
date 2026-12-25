@@ -333,12 +333,29 @@ impl MarketDataset {
             .filter(|d| *d >= range.start && *d <= range.end)
             .collect()
     }
+    /// Latest close observed for `asset` on or before `date`.
+    ///
+    /// This runs for every asset twice per simulated day, so it walks the
+    /// date index instead of scanning every bar in the dataset. The usual case
+    /// (the asset traded on `date`) is a single index lookup.
     pub fn last_close(&self, date: NaiveDate, asset: AssetId) -> Option<f64> {
+        if self.index.is_empty() {
+            // A dataset deserialized without `rebuild_index` has no index.
+            return self.scan_last_close(date, asset);
+        }
+        let end = self.dates.partition_point(|candidate| *candidate <= date);
+        self.dates[..end]
+            .iter()
+            .rev()
+            .find_map(|candidate| self.bar(*candidate, asset))
+            .map(|bar| bar.close)
+    }
+    fn scan_last_close(&self, date: NaiveDate, asset: AssetId) -> Option<f64> {
         self.bars
             .iter()
             .rev()
-            .find(|b| b.asset_id == asset && b.date <= date)
-            .map(|b| b.close)
+            .find(|bar| bar.asset_id == asset && bar.date <= date)
+            .map(|bar| bar.close)
     }
     pub fn corporate_actions_on(&self, date: NaiveDate) -> impl Iterator<Item = &CorporateAction> {
         self.corporate_actions
@@ -672,4 +689,52 @@ pub fn write_parquet(dataset: &MarketDataset, path: &Path) -> Result<()> {
     let mut frame = df!("date"=>dataset.bars.iter().map(|b|b.date.to_string()).collect::<Vec<_>>(),"asset"=>dataset.bars.iter().map(|b|dataset.assets[b.asset_id.0 as usize].clone()).collect::<Vec<_>>(),"open"=>dataset.bars.iter().map(|b|b.open).collect::<Vec<_>>(),"high"=>dataset.bars.iter().map(|b|b.high).collect::<Vec<_>>(),"low"=>dataset.bars.iter().map(|b|b.low).collect::<Vec<_>>(),"close"=>dataset.bars.iter().map(|b|b.close).collect::<Vec<_>>(),"adjusted_close"=>dataset.bars.iter().map(|b|b.adjusted_close).collect::<Vec<_>>(),"volume"=>dataset.bars.iter().map(|b|b.volume).collect::<Vec<_>>())?;
     ParquetWriter::new(File::create(path)?).finish(&mut frame)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn indexed_last_close_matches_the_exhaustive_scan() {
+        let day =
+            |offset: u64| NaiveDate::from_ymd_opt(2024, 1, 1).unwrap() + chrono::Days::new(offset);
+        // Asset 1 starts late, and both assets have gaps.
+        let bars = (0..40_u64)
+            .flat_map(|offset| (0..2_u64).map(move |asset| (offset, asset)))
+            .filter(|(offset, asset)| {
+                (*asset == 0 && offset % 5 != 3) || (*asset == 1 && *offset > 9 && offset % 4 != 1)
+            })
+            .map(|(offset, asset)| {
+                let price = 10.0 + offset as f64 + 100.0 * asset as f64;
+                MarketBar {
+                    date: day(offset),
+                    asset_id: AssetId(asset),
+                    open: price,
+                    high: price,
+                    low: price,
+                    close: price,
+                    adjusted_close: price,
+                    volume: 1.0,
+                    tradable: true,
+                }
+            })
+            .collect();
+        let data = MarketDataset::from_test_bars(vec!["A".into(), "B".into()], bars);
+        for offset in 0..45 {
+            for asset in 0..2 {
+                assert_eq!(
+                    data.last_close(day(offset), AssetId(asset)),
+                    data.scan_last_close(day(offset), AssetId(asset)),
+                );
+            }
+        }
+        assert_eq!(data.last_close(day(5), AssetId(1)), None);
+        let mut unindexed = data.clone();
+        unindexed.index.clear();
+        assert_eq!(
+            unindexed.last_close(day(39), AssetId(0)),
+            data.last_close(day(39), AssetId(0))
+        );
+    }
 }

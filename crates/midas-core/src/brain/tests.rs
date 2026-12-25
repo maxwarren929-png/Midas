@@ -364,7 +364,9 @@ fn constrained_ppo_updates_separate_turnover_critic_and_changes_actor_gradient()
         genome
             .critic
             .weights
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|row| row[0])
             .collect::<Vec<_>>(),
         baseline_genome.critic.weights
@@ -659,7 +661,7 @@ fn burn_autodiff_bptt_vjp_reaches_hidden_recurrent_and_heads() {
     };
     let mut state = zero;
     let mut representations = Vec::new();
-    for values in observations.chunks_exact(2) {
+    for values in observations.as_chunks::<2>().0 {
         let encoded = model
             .encode_observation(
                 &Observation {

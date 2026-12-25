@@ -47,6 +47,10 @@ impl From<SplitArg> for DatasetSplit {
 
 fn main() -> Result<()> {
     let args = Args::parse();
+    midas_core::threads::inside_pool(|| run(args))?
+}
+
+fn run(args: Args) -> Result<()> {
     let config = Config::load(&args.config)?;
     let config_hash = config.hash()?;
     let data = PolarsDataSource.load(&config)?;

@@ -119,7 +119,11 @@ fn main() -> Result<()> {
         .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
         .init();
     let cli = Cli::parse();
-    match cli.command {
+    midas_core::threads::inside_pool(|| run(cli.command))?
+}
+
+fn run(command: Command) -> Result<()> {
+    match command {
         Command::ValidateConfig { config } => {
             let c = Config::load(&config)?;
             println!("valid configuration {}", c.hash()?);
