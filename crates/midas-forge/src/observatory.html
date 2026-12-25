@@ -68,8 +68,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div>
 </section>
 <section>
-  <h2>Five chances to be proved lucky</h2>
-  <p>A good backtest is easy to find by accident. The hive counts as skilled only if it passes every test here.</p>
+  <h2>What it takes to count as skill</h2>
+  <p>A good backtest is easy to find by accident. The hive counts as skilled only if it passes all of these.</p>
   <ol id="hurdles"></ol>
 </section>
 <section>
@@ -127,7 +127,7 @@ const key=(box,color,text,shape='')=>{const k=el(box,'span',null,'key'),i=el(k,'
 /* Words */
 $('headline').textContent={Skill:'The hive beat the basket on every test',Unproven:'Ahead of the basket, but luck is not ruled out',NoEdge:'A basket with no brain did as well or better'}[D.verdict];
 const basketStanding=D.standings.find(s=>s.name===BASKET);
-$('story').textContent=`From ${nice(D.dates[0])} to ${nice(D.dates[last])}, on days it had never seen, the hive returned ${signed(judged.performance.total_return)}. Holding every asset equally returned ${signed(basketStanding.performance.total_return)}.`;
+$('story').textContent=`From ${nice(D.dates[0])} to ${nice(D.dates[last])}, on days it had never seen, the hive returned ${signed(judged.performance.total_return)}. Holding every asset equally returned ${signed(basketStanding.performance.total_return)}.`+(proof.excess>0&&proof.alpha<=0?` It carried ${proof.beta.toFixed(2)} times the basket’s exposure, which accounts for the whole lead.`:'');
 $('terms').textContent=`The hive is ${D.config.seeds.length*D.config.evolution.hive} evolved brains averaging their votes. ${D.brains_judged.toLocaleString('en')} trained brains were judged across ${D.config.seeds.length} independent seeds. Learning always stopped before each blind stretch began.`;
 $('key').textContent=signed(proof.excess);
 $('keynote').textContent=`yearly growth against the basket, after costs. The 95% range is ${signed(proof.interval[0])} to ${signed(proof.interval[1])}.`;

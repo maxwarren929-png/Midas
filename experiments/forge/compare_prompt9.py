@@ -3,7 +3,11 @@
 
 Both sides trade the same markets, validation folds, seeds, costs, and engine.
 A forge run is one seed's hive of eight brains; a PPO run is the mean of its
-eight agents.
+eight agents. No PPO run lost an agent, so its returns are complete.
+
+The screening's own equal-weight figures are not used. Its benchmark agent is
+replaced by a fresh one with new cash when it falls below the bankruptcy
+threshold, and the reset is averaged into the result.
 """
 
 import csv
@@ -30,19 +34,22 @@ def main() -> None:
             elif row["contender"] == BASKET:
                 basket[key] = float(row["return"])
 
+    untouched: dict[tuple[str, str], float] = {}
     screened: dict[str, dict[tuple[str, str, int], float]] = defaultdict(dict)
     with open(SCREENING, newline="") as source:
         for row in csv.DictReader(source):
             if row["split"] == "validation":
                 key = (row["market_id"], row["fold"], int(row["seed"]))
-                screened[row["condition"]][key] = float(row["ending_net_worth"]) / 10_000 - 1
+                value = float(row["ending_net_worth"]) / 10_000 - 1
+                if row["condition"] == "equal-weight" and row["deaths"] == "0":
+                    untouched[key[:2]] = value
+                if row["condition"] == "combined-ppo":
+                    assert row["deaths"] == "0", f"{key} lost an agent"
+                screened[row["condition"]][key] = value
 
-    # Both programs priced the same basket, so any gap is an accounting error.
-    drift = max(
-        abs(basket[key[:2]] - value)
-        for key, value in screened["equal-weight"].items()
-        if key[:2] in basket
-    )
+    # Where no agent was replaced, both programs must price the basket alike.
+    drift = max(abs(basket[key] - value) for key, value in untouched.items())
+    assert drift < 1e-4, f"the two programs disagree by {drift}"
     ppo = {key: value for key, value in screened["combined-ppo"].items() if key in forge}
     assert ppo.keys() == forge.keys(), "the suite and the screening cover different runs"
 
@@ -63,7 +70,10 @@ def main() -> None:
     for name in sorted(set(family.values())):
         print(line(name, [key for key in forge if family[key[0]] == name]))
     print(line("**All**", list(forge)))
-    print(f"\n{len(forge)} paired runs. Largest equal-weight disagreement between programs: {drift:.6f}")
+    print(
+        f"\n{len(forge)} paired runs. On the {len(untouched)} of {len(basket)} market-folds where the "
+        f"screening replaced nobody,\nboth programs agree on equal weight to within {drift:.1e}."
+    )
 
 
 if __name__ == "__main__":

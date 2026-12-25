@@ -21,6 +21,38 @@ Save a complete final checkpoint with `--checkpoint checkpoints/run.bin`. The `r
 cargo run -p midas-cli -- resume --config configs/test.toml --checkpoint checkpoints/run.bin
 ```
 
+## The forge
+
+`midas-forge` is a second way to make a Midas agent, plus a referee that tries
+to prove the result was luck.
+
+- **Exact gradients instead of PPO.** Prices do not react to the agent, so the
+  derivative of final wealth with respect to every past decision can be written
+  down exactly, through the network, the softmax, trading costs, and drift.
+  There is no sampling and no critic.
+- **Evolution on days that gradients never saw.** Brains learn on one span and
+  are selected on the next. The survivors vote as a hive.
+- **Scored in the canonical engine.** The forge has its own fast simulator for
+  learning, but every published number comes from `SimulationEngine`.
+- **A referee.** Each result must beat an equal-weight basket after costs, keep
+  zero outside a bootstrap interval, be more than extra risk, survive a charge for
+  every earlier attempt, beat 95% of brains that never learned, and repeat across
+  seeds.
+
+So far it catches one strong trend on one synthetic market, loses to PPO on a
+broader synthetic suite, and has **no proven edge on real prices**.
+
+```bash
+cargo build --release -p midas-forge
+target/release/midas-forge run --campaign experiments/forge/prompt3b.toml --out target/forge/prompt3b
+target/release/midas-forge controls --markets 4
+```
+
+`run` writes `dispatch.json` and `observatory.html`, a self-contained page that
+replays the campaign: the wealth race, the referee's verdict, daily holdings, and
+the family tree of brains. Results and limits are in
+[reports/V4_FORGE.md](reports/V4_FORGE.md).
+
 ## Timing and data contract
 
 Data uses a long-form canonical schema: `date, asset, open, high, low, close, adjusted_close, volume`. CSV and Parquet are loaded through Polars. `adjusted_close` must equal raw close within the configured tolerance; arbitrary provider back-adjustment is rejected and never used for features. In `reject` corporate-action mode, declared actions and likely undeclared discontinuities are fatal. In `explicit_events` mode, canonical split and cash-dividend records may be supplied separately. Raw closes are the execution and valuation source of truth. A point-in-time feature series multiplies each raw close by only split ratios whose event date is on or before that feature date; dividends are never folded into prices. At the beginning of `t+1`, before opening orders, each declared event on that date is applied once: splits multiply quantity and divide average entry price, while dividends credit cash by the held quantity times the declared amount. Holdings are valued at raw closes after the event. If a split and dividend share a date, the canonical order is split first and dividend second (the dividend amount is per post-split share).

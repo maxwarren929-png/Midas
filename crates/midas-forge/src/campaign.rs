@@ -388,6 +388,17 @@ fn hurdles(hive: &Evidence, seeds: &[f64], untrained: &[f64]) -> Vec<Hurdle> {
             cleared: hive.interval.0 > 0.0,
         },
         Hurdle {
+            question: "Is it more than extra risk?".into(),
+            answer: format!(
+                "{} a year at beta {:.2}, t = {:.1}",
+                percent(hive.alpha),
+                hive.beta,
+                hive.alpha_t
+            ),
+            // One-sided 5%: what is left after removing exposure to the basket.
+            cleared: hive.alpha_t > 1.645,
+        },
+        Hurdle {
             question: "Is it still convincing after counting every attempt?".into(),
             answer: format!(
                 "{} confidence after {} attempt{}",

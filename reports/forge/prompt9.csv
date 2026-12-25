@@ -1,0 +1,865 @@
+regime_family,market_id,fold,contender,return,maximum_drawdown
+uptrend,uptrend-01,fold-1,"The hive",-0.07145072,0.09013782
+uptrend,uptrend-01,fold-1,"Equal weight, rebalanced daily",-0.05529903,0.09109174
+uptrend,uptrend-01,fold-1,"Equal weight, never touched",-0.05218452,0.08821841
+uptrend,uptrend-01,fold-1,"Inverse volatility",-0.04152986,0.09127263
+uptrend,uptrend-01,fold-1,"Momentum, top quarter",-0.03624126,0.10135467
+uptrend,uptrend-01,fold-1,"Cash",-0.00994987,0.00994987
+uptrend,uptrend-01,fold-1,"SPY, buy and hold",0.09031606,0.11631939
+uptrend,uptrend-01,fold-1,"Hive of seed 41",-0.06898158,0.08502035
+uptrend,uptrend-01,fold-1,"Hive of seed 42",-0.11189245,0.13591727
+uptrend,uptrend-01,fold-1,"Hive of seed 43",-0.04627870,0.06784067
+uptrend,uptrend-01,fold-1,"Hive of seed 44",-0.05991044,0.07944999
+uptrend,uptrend-01,fold-1,"Hive of seed 45",-0.06586465,0.08444669
+uptrend,uptrend-01,fold-2,"The hive",0.04388150,0.01834791
+uptrend,uptrend-01,fold-2,"Equal weight, rebalanced daily",0.19056600,0.05561471
+uptrend,uptrend-01,fold-2,"Equal weight, never touched",0.19605201,0.05516519
+uptrend,uptrend-01,fold-2,"Inverse volatility",0.15210854,0.05661117
+uptrend,uptrend-01,fold-2,"Momentum, top quarter",0.13536604,0.06968133
+uptrend,uptrend-01,fold-2,"Cash",-0.00994987,0.00994987
+uptrend,uptrend-01,fold-2,"SPY, buy and hold",-0.01713234,0.12755210
+uptrend,uptrend-01,fold-2,"Hive of seed 41",0.03897012,0.02315010
+uptrend,uptrend-01,fold-2,"Hive of seed 42",0.04900797,0.02176017
+uptrend,uptrend-01,fold-2,"Hive of seed 43",0.03156074,0.02194991
+uptrend,uptrend-01,fold-2,"Hive of seed 44",0.05880898,0.02074494
+uptrend,uptrend-01,fold-2,"Hive of seed 45",0.01419887,0.00447400
+uptrend,uptrend-01,fold-3,"The hive",-0.03371820,0.06523830
+uptrend,uptrend-01,fold-3,"Equal weight, rebalanced daily",-0.05996808,0.09308577
+uptrend,uptrend-01,fold-3,"Equal weight, never touched",-0.05684679,0.09016416
+uptrend,uptrend-01,fold-3,"Inverse volatility",-0.04651028,0.08619941
+uptrend,uptrend-01,fold-3,"Momentum, top quarter",-0.07733085,0.13440106
+uptrend,uptrend-01,fold-3,"Cash",-0.00994987,0.00994987
+uptrend,uptrend-01,fold-3,"SPY, buy and hold",-0.07498832,0.15111806
+uptrend,uptrend-01,fold-3,"Hive of seed 41",-0.03468725,0.07431236
+uptrend,uptrend-01,fold-3,"Hive of seed 42",-0.03000989,0.05681845
+uptrend,uptrend-01,fold-3,"Hive of seed 43",-0.03290481,0.07676215
+uptrend,uptrend-01,fold-3,"Hive of seed 44",-0.03785042,0.06277809
+uptrend,uptrend-01,fold-3,"Hive of seed 45",-0.03553993,0.06148308
+uptrend,uptrend-02,fold-1,"The hive",0.06047996,0.02626952
+uptrend,uptrend-02,fold-1,"Equal weight, rebalanced daily",0.18570274,0.03523113
+uptrend,uptrend-02,fold-1,"Equal weight, never touched",0.19035277,0.03516463
+uptrend,uptrend-02,fold-1,"Inverse volatility",0.18054052,0.03508318
+uptrend,uptrend-02,fold-1,"Momentum, top quarter",0.31671523,0.05768019
+uptrend,uptrend-02,fold-1,"Cash",-0.00994987,0.00994987
+uptrend,uptrend-02,fold-1,"SPY, buy and hold",0.20337822,0.08220536
+uptrend,uptrend-02,fold-1,"Hive of seed 41",0.05265265,0.02801164
+uptrend,uptrend-02,fold-1,"Hive of seed 42",0.05824679,0.02863737
+uptrend,uptrend-02,fold-1,"Hive of seed 43",0.04317135,0.03351731
+uptrend,uptrend-02,fold-1,"Hive of seed 44",0.06155924,0.01934153
+uptrend,uptrend-02,fold-1,"Hive of seed 45",0.08660288,0.02011571
+uptrend,uptrend-02,fold-2,"The hive",0.21362607,0.06869987
+uptrend,uptrend-02,fold-2,"Equal weight, rebalanced daily",0.16804896,0.05493054
+uptrend,uptrend-02,fold-2,"Equal weight, never touched",0.17557515,0.05194323
+uptrend,uptrend-02,fold-2,"Inverse volatility",0.16822943,0.05302911
+uptrend,uptrend-02,fold-2,"Momentum, top quarter",0.08852875,0.11103429
+uptrend,uptrend-02,fold-2,"Cash",-0.00994987,0.00994987
+uptrend,uptrend-02,fold-2,"SPY, buy and hold",0.27533393,0.08655325
+uptrend,uptrend-02,fold-2,"Hive of seed 41",0.21966084,0.07256334
+uptrend,uptrend-02,fold-2,"Hive of seed 42",0.23004140,0.07518068
+uptrend,uptrend-02,fold-2,"Hive of seed 43",0.18129904,0.09339151
+uptrend,uptrend-02,fold-2,"Hive of seed 44",0.24818347,0.06546923
+uptrend,uptrend-02,fold-2,"Hive of seed 45",0.18735591,0.08785753
+uptrend,uptrend-02,fold-3,"The hive",0.07045264,0.12574527
+uptrend,uptrend-02,fold-3,"Equal weight, rebalanced daily",0.03646135,0.07646332
+uptrend,uptrend-02,fold-3,"Equal weight, never touched",0.03727708,0.07466134
+uptrend,uptrend-02,fold-3,"Inverse volatility",0.03780712,0.07522495
+uptrend,uptrend-02,fold-3,"Momentum, top quarter",0.06802655,0.10578933
+uptrend,uptrend-02,fold-3,"Cash",-0.00994987,0.00994987
+uptrend,uptrend-02,fold-3,"SPY, buy and hold",-0.04062395,0.15403599
+uptrend,uptrend-02,fold-3,"Hive of seed 41",0.07437167,0.12983425
+uptrend,uptrend-02,fold-3,"Hive of seed 42",0.04053250,0.11426391
+uptrend,uptrend-02,fold-3,"Hive of seed 43",0.10345433,0.12526636
+uptrend,uptrend-02,fold-3,"Hive of seed 44",0.07107471,0.13058210
+uptrend,uptrend-02,fold-3,"Hive of seed 45",0.03727207,0.12611175
+uptrend,uptrend-03,fold-1,"The hive",-0.11120439,0.18544371
+uptrend,uptrend-03,fold-1,"Equal weight, rebalanced daily",-0.03069527,0.07212215
+uptrend,uptrend-03,fold-1,"Equal weight, never touched",-0.02718136,0.06736092
+uptrend,uptrend-03,fold-1,"Inverse volatility",-0.03112652,0.06835656
+uptrend,uptrend-03,fold-1,"Momentum, top quarter",-0.07907317,0.11077820
+uptrend,uptrend-03,fold-1,"Cash",-0.00994987,0.00994987
+uptrend,uptrend-03,fold-1,"SPY, buy and hold",-0.10869360,0.23516376
+uptrend,uptrend-03,fold-1,"Hive of seed 41",-0.12449683,0.18817535
+uptrend,uptrend-03,fold-1,"Hive of seed 42",-0.11084157,0.18363516
+uptrend,uptrend-03,fold-1,"Hive of seed 43",-0.10891356,0.18824252
+uptrend,uptrend-03,fold-1,"Hive of seed 44",-0.09906321,0.17587694
+uptrend,uptrend-03,fold-1,"Hive of seed 45",-0.11106677,0.18718083
+uptrend,uptrend-03,fold-2,"The hive",0.00385480,0.08384322
+uptrend,uptrend-03,fold-2,"Equal weight, rebalanced daily",0.02342793,0.06755814
+uptrend,uptrend-03,fold-2,"Equal weight, never touched",0.02454360,0.06794511
+uptrend,uptrend-03,fold-2,"Inverse volatility",0.01658671,0.06944729
+uptrend,uptrend-03,fold-2,"Momentum, top quarter",0.12035130,0.09147984
+uptrend,uptrend-03,fold-2,"Cash",-0.00994987,0.00994987
+uptrend,uptrend-03,fold-2,"SPY, buy and hold",0.12076708,0.14532430
+uptrend,uptrend-03,fold-2,"Hive of seed 41",-0.01799715,0.10147025
+uptrend,uptrend-03,fold-2,"Hive of seed 42",-0.02508477,0.07530642
+uptrend,uptrend-03,fold-2,"Hive of seed 43",0.04110161,0.08215325
+uptrend,uptrend-03,fold-2,"Hive of seed 44",0.00858570,0.08932706
+uptrend,uptrend-03,fold-2,"Hive of seed 45",-0.02265489,0.09779038
+uptrend,uptrend-03,fold-3,"The hive",0.07418883,0.05847294
+uptrend,uptrend-03,fold-3,"Equal weight, rebalanced daily",0.04539770,0.05277520
+uptrend,uptrend-03,fold-3,"Equal weight, never touched",0.04658855,0.05279276
+uptrend,uptrend-03,fold-3,"Inverse volatility",0.05088436,0.05187697
+uptrend,uptrend-03,fold-3,"Momentum, top quarter",0.15838435,0.10652088
+uptrend,uptrend-03,fold-3,"Cash",-0.00994987,0.00994987
+uptrend,uptrend-03,fold-3,"SPY, buy and hold",0.08126654,0.06453519
+uptrend,uptrend-03,fold-3,"Hive of seed 41",0.11657384,0.08137658
+uptrend,uptrend-03,fold-3,"Hive of seed 42",0.05476352,0.04720917
+uptrend,uptrend-03,fold-3,"Hive of seed 43",0.05601112,0.07820191
+uptrend,uptrend-03,fold-3,"Hive of seed 44",0.05533809,0.04886158
+uptrend,uptrend-03,fold-3,"Hive of seed 45",0.06632856,0.05382243
+downtrend,downtrend-01,fold-1,"The hive",-0.02965326,0.16593686
+downtrend,downtrend-01,fold-1,"Equal weight, rebalanced daily",0.02988022,0.11606332
+downtrend,downtrend-01,fold-1,"Equal weight, never touched",0.02957440,0.11622562
+downtrend,downtrend-01,fold-1,"Inverse volatility",0.01688593,0.11122706
+downtrend,downtrend-01,fold-1,"Momentum, top quarter",0.02741917,0.15678742
+downtrend,downtrend-01,fold-1,"Cash",-0.00994987,0.00994987
+downtrend,downtrend-01,fold-1,"SPY, buy and hold",0.10837854,0.11720904
+downtrend,downtrend-01,fold-1,"Hive of seed 41",-0.00775962,0.16237909
+downtrend,downtrend-01,fold-1,"Hive of seed 42",-0.03156762,0.16088047
+downtrend,downtrend-01,fold-1,"Hive of seed 43",-0.02182955,0.16615953
+downtrend,downtrend-01,fold-1,"Hive of seed 44",-0.05902225,0.18213503
+downtrend,downtrend-01,fold-1,"Hive of seed 45",-0.04450646,0.16506967
+downtrend,downtrend-01,fold-2,"The hive",-0.11764719,0.18122430
+downtrend,downtrend-01,fold-2,"Equal weight, rebalanced daily",-0.15348226,0.21514228
+downtrend,downtrend-01,fold-2,"Equal weight, never touched",-0.15321966,0.21683563
+downtrend,downtrend-01,fold-2,"Inverse volatility",-0.14648263,0.20395405
+downtrend,downtrend-01,fold-2,"Momentum, top quarter",-0.25060305,0.27705840
+downtrend,downtrend-01,fold-2,"Cash",-0.00994987,0.00994987
+downtrend,downtrend-01,fold-2,"SPY, buy and hold",-0.13642418,0.22062884
+downtrend,downtrend-01,fold-2,"Hive of seed 41",-0.13096898,0.18789642
+downtrend,downtrend-01,fold-2,"Hive of seed 42",-0.11453205,0.17668082
+downtrend,downtrend-01,fold-2,"Hive of seed 43",-0.11118581,0.18433730
+downtrend,downtrend-01,fold-2,"Hive of seed 44",-0.13067897,0.19000012
+downtrend,downtrend-01,fold-2,"Hive of seed 45",-0.10911141,0.17150121
+downtrend,downtrend-01,fold-3,"The hive",-0.02710098,0.07207527
+downtrend,downtrend-01,fold-3,"Equal weight, rebalanced daily",-0.00199439,0.07458734
+downtrend,downtrend-01,fold-3,"Equal weight, never touched",-0.00127649,0.07586130
+downtrend,downtrend-01,fold-3,"Inverse volatility",0.01376181,0.07429396
+downtrend,downtrend-01,fold-3,"Momentum, top quarter",-0.01509294,0.12150584
+downtrend,downtrend-01,fold-3,"Cash",-0.00994987,0.00994987
+downtrend,downtrend-01,fold-3,"SPY, buy and hold",-0.06674403,0.13554535
+downtrend,downtrend-01,fold-3,"Hive of seed 41",-0.07223250,0.10467252
+downtrend,downtrend-01,fold-3,"Hive of seed 42",-0.03758993,0.07248748
+downtrend,downtrend-01,fold-3,"Hive of seed 43",-0.00187257,0.09191907
+downtrend,downtrend-01,fold-3,"Hive of seed 44",-0.03879596,0.08936605
+downtrend,downtrend-01,fold-3,"Hive of seed 45",-0.00116127,0.06449426
+downtrend,downtrend-02,fold-1,"The hive",-0.03012661,0.07174604
+downtrend,downtrend-02,fold-1,"Equal weight, rebalanced daily",0.02919364,0.08634686
+downtrend,downtrend-02,fold-1,"Equal weight, never touched",0.03406386,0.08598929
+downtrend,downtrend-02,fold-1,"Inverse volatility",0.03070150,0.08922516
+downtrend,downtrend-02,fold-1,"Momentum, top quarter",0.08017654,0.08642031
+downtrend,downtrend-02,fold-1,"Cash",-0.00994987,0.00994987
+downtrend,downtrend-02,fold-1,"SPY, buy and hold",0.25641539,0.08683511
+downtrend,downtrend-02,fold-1,"Hive of seed 41",-0.03453907,0.06870058
+downtrend,downtrend-02,fold-1,"Hive of seed 42",-0.02043264,0.05515439
+downtrend,downtrend-02,fold-1,"Hive of seed 43",-0.03148753,0.08362755
+downtrend,downtrend-02,fold-1,"Hive of seed 44",-0.02675575,0.06992420
+downtrend,downtrend-02,fold-1,"Hive of seed 45",-0.04325340,0.08525969
+downtrend,downtrend-02,fold-2,"The hive",-0.03222408,0.07150769
+downtrend,downtrend-02,fold-2,"Equal weight, rebalanced daily",0.02891840,0.06156085
+downtrend,downtrend-02,fold-2,"Equal weight, never touched",0.03086647,0.06331222
+downtrend,downtrend-02,fold-2,"Inverse volatility",0.03847052,0.05850360
+downtrend,downtrend-02,fold-2,"Momentum, top quarter",0.04807323,0.11802942
+downtrend,downtrend-02,fold-2,"Cash",-0.00994987,0.00994987
+downtrend,downtrend-02,fold-2,"SPY, buy and hold",0.19324113,0.06635914
+downtrend,downtrend-02,fold-2,"Hive of seed 41",-0.05749660,0.08828130
+downtrend,downtrend-02,fold-2,"Hive of seed 42",-0.02507644,0.07421019
+downtrend,downtrend-02,fold-2,"Hive of seed 43",-0.03437277,0.06807686
+downtrend,downtrend-02,fold-2,"Hive of seed 44",-0.02374734,0.06973197
+downtrend,downtrend-02,fold-2,"Hive of seed 45",-0.03605962,0.07388757
+downtrend,downtrend-02,fold-3,"The hive",0.07898769,0.05463764
+downtrend,downtrend-02,fold-3,"Equal weight, rebalanced daily",0.20619115,0.09952803
+downtrend,downtrend-02,fold-3,"Equal weight, never touched",0.21158823,0.09974273
+downtrend,downtrend-02,fold-3,"Inverse volatility",0.18423950,0.09917267
+downtrend,downtrend-02,fold-3,"Momentum, top quarter",0.29222669,0.10470142
+downtrend,downtrend-02,fold-3,"Cash",-0.00994987,0.00994987
+downtrend,downtrend-02,fold-3,"SPY, buy and hold",0.18191415,0.13275686
+downtrend,downtrend-02,fold-3,"Hive of seed 41",0.09755145,0.05600636
+downtrend,downtrend-02,fold-3,"Hive of seed 42",-0.01090748,0.02348891
+downtrend,downtrend-02,fold-3,"Hive of seed 43",0.08300754,0.04766016
+downtrend,downtrend-02,fold-3,"Hive of seed 44",-0.02166184,0.04479855
+downtrend,downtrend-02,fold-3,"Hive of seed 45",0.12093645,0.07306848
+downtrend,downtrend-03,fold-1,"The hive",-0.07736473,0.16461495
+downtrend,downtrend-03,fold-1,"Equal weight, rebalanced daily",-0.13523427,0.16500816
+downtrend,downtrend-03,fold-1,"Equal weight, never touched",-0.12984264,0.16150805
+downtrend,downtrend-03,fold-1,"Inverse volatility",-0.13679352,0.15995133
+downtrend,downtrend-03,fold-1,"Momentum, top quarter",0.02114917,0.09127707
+downtrend,downtrend-03,fold-1,"Cash",-0.00994987,0.00994987
+downtrend,downtrend-03,fold-1,"SPY, buy and hold",-0.19631210,0.26586625
+downtrend,downtrend-03,fold-1,"Hive of seed 41",-0.03897589,0.14442485
+downtrend,downtrend-03,fold-1,"Hive of seed 42",-0.05006562,0.15603579
+downtrend,downtrend-03,fold-1,"Hive of seed 43",-0.15130061,0.19984767
+downtrend,downtrend-03,fold-1,"Hive of seed 44",-0.09873704,0.18131442
+downtrend,downtrend-03,fold-1,"Hive of seed 45",-0.04099239,0.15136874
+downtrend,downtrend-03,fold-2,"The hive",-0.12117509,0.12368654
+downtrend,downtrend-03,fold-2,"Equal weight, rebalanced daily",-0.18435723,0.19413793
+downtrend,downtrend-03,fold-2,"Equal weight, never touched",-0.18654742,0.19637175
+downtrend,downtrend-03,fold-2,"Inverse volatility",-0.17730925,0.18277434
+downtrend,downtrend-03,fold-2,"Momentum, top quarter",-0.23074978,0.24300895
+downtrend,downtrend-03,fold-2,"Cash",-0.00994987,0.00994987
+downtrend,downtrend-03,fold-2,"SPY, buy and hold",-0.16540618,0.22944484
+downtrend,downtrend-03,fold-2,"Hive of seed 41",-0.11501624,0.11771833
+downtrend,downtrend-03,fold-2,"Hive of seed 42",-0.12617086,0.12911358
+downtrend,downtrend-03,fold-2,"Hive of seed 43",-0.09773343,0.10013941
+downtrend,downtrend-03,fold-2,"Hive of seed 44",-0.12828440,0.13121737
+downtrend,downtrend-03,fold-2,"Hive of seed 45",-0.13119670,0.14108366
+downtrend,downtrend-03,fold-3,"The hive",-0.01914653,0.01942922
+downtrend,downtrend-03,fold-3,"Equal weight, rebalanced daily",-0.15388574,0.20844957
+downtrend,downtrend-03,fold-3,"Equal weight, never touched",-0.15288884,0.21089615
+downtrend,downtrend-03,fold-3,"Inverse volatility",-0.13753755,0.19444602
+downtrend,downtrend-03,fold-3,"Momentum, top quarter",-0.14331326,0.25067716
+downtrend,downtrend-03,fold-3,"Cash",-0.00994987,0.00994987
+downtrend,downtrend-03,fold-3,"SPY, buy and hold",-0.28335318,0.32142746
+downtrend,downtrend-03,fold-3,"Hive of seed 41",-0.02197184,0.02244970
+downtrend,downtrend-03,fold-3,"Hive of seed 42",-0.01503335,0.01503335
+downtrend,downtrend-03,fold-3,"Hive of seed 43",-0.02085991,0.02387987
+downtrend,downtrend-03,fold-3,"Hive of seed 44",-0.01289119,0.01289119
+downtrend,downtrend-03,fold-3,"Hive of seed 45",-0.02113269,0.02230008
+sideways,sideways-01,fold-1,"The hive",-0.02994794,0.11602193
+sideways,sideways-01,fold-1,"Equal weight, rebalanced daily",-0.03469392,0.10818473
+sideways,sideways-01,fold-1,"Equal weight, never touched",-0.03735676,0.10940396
+sideways,sideways-01,fold-1,"Inverse volatility",-0.02800079,0.10251258
+sideways,sideways-01,fold-1,"Momentum, top quarter",-0.12083011,0.23580810
+sideways,sideways-01,fold-1,"Cash",-0.00994987,0.00994987
+sideways,sideways-01,fold-1,"SPY, buy and hold",-0.13744330,0.23909776
+sideways,sideways-01,fold-1,"Hive of seed 41",-0.03413051,0.10623816
+sideways,sideways-01,fold-1,"Hive of seed 42",-0.02560403,0.10855516
+sideways,sideways-01,fold-1,"Hive of seed 43",-0.03934647,0.12542251
+sideways,sideways-01,fold-1,"Hive of seed 44",-0.00868209,0.11505941
+sideways,sideways-01,fold-1,"Hive of seed 45",-0.03507629,0.11633775
+sideways,sideways-01,fold-2,"The hive",-0.11266311,0.16968184
+sideways,sideways-01,fold-2,"Equal weight, rebalanced daily",-0.05836457,0.12183752
+sideways,sideways-01,fold-2,"Equal weight, never touched",-0.05784657,0.12563228
+sideways,sideways-01,fold-2,"Inverse volatility",-0.06089110,0.12442132
+sideways,sideways-01,fold-2,"Momentum, top quarter",-0.07672912,0.15798790
+sideways,sideways-01,fold-2,"Cash",-0.00994987,0.00994987
+sideways,sideways-01,fold-2,"SPY, buy and hold",0.09336710,0.14715007
+sideways,sideways-01,fold-2,"Hive of seed 41",-0.10076498,0.16113489
+sideways,sideways-01,fold-2,"Hive of seed 42",-0.10179623,0.15836122
+sideways,sideways-01,fold-2,"Hive of seed 43",-0.11506864,0.17814786
+sideways,sideways-01,fold-2,"Hive of seed 44",-0.11535790,0.16683015
+sideways,sideways-01,fold-2,"Hive of seed 45",-0.13151452,0.18389427
+sideways,sideways-01,fold-3,"The hive",-0.00215206,0.04843980
+sideways,sideways-01,fold-3,"Equal weight, rebalanced daily",-0.01285267,0.10646454
+sideways,sideways-01,fold-3,"Equal weight, never touched",-0.01533732,0.11021141
+sideways,sideways-01,fold-3,"Inverse volatility",-0.01624640,0.10793745
+sideways,sideways-01,fold-3,"Momentum, top quarter",0.00215819,0.16693252
+sideways,sideways-01,fold-3,"Cash",-0.00994987,0.00994987
+sideways,sideways-01,fold-3,"SPY, buy and hold",0.06549564,0.16783401
+sideways,sideways-01,fold-3,"Hive of seed 41",0.00187899,0.05303664
+sideways,sideways-01,fold-3,"Hive of seed 42",0.00039931,0.03345619
+sideways,sideways-01,fold-3,"Hive of seed 43",-0.01306961,0.07068753
+sideways,sideways-01,fold-3,"Hive of seed 44",0.00050533,0.03801007
+sideways,sideways-01,fold-3,"Hive of seed 45",0.00248613,0.03723148
+sideways,sideways-02,fold-1,"The hive",-0.15615634,0.17081599
+sideways,sideways-02,fold-1,"Equal weight, rebalanced daily",-0.12938807,0.15303091
+sideways,sideways-02,fold-1,"Equal weight, never touched",-0.13138372,0.15481925
+sideways,sideways-02,fold-1,"Inverse volatility",-0.13744495,0.15093287
+sideways,sideways-02,fold-1,"Momentum, top quarter",-0.12851067,0.16747174
+sideways,sideways-02,fold-1,"Cash",-0.00994987,0.00994987
+sideways,sideways-02,fold-1,"SPY, buy and hold",-0.15029192,0.18527722
+sideways,sideways-02,fold-1,"Hive of seed 41",-0.16160705,0.17864229
+sideways,sideways-02,fold-1,"Hive of seed 42",-0.14568315,0.15834017
+sideways,sideways-02,fold-1,"Hive of seed 43",-0.16070680,0.17523873
+sideways,sideways-02,fold-1,"Hive of seed 44",-0.16313725,0.17517092
+sideways,sideways-02,fold-1,"Hive of seed 45",-0.14751060,0.16132803
+sideways,sideways-02,fold-2,"The hive",0.11356561,0.07894816
+sideways,sideways-02,fold-2,"Equal weight, rebalanced daily",0.13461171,0.07110111
+sideways,sideways-02,fold-2,"Equal weight, never touched",0.12956781,0.07358097
+sideways,sideways-02,fold-2,"Inverse volatility",0.12604676,0.06784016
+sideways,sideways-02,fold-2,"Momentum, top quarter",0.06571838,0.10097604
+sideways,sideways-02,fold-2,"Cash",-0.00994987,0.00994987
+sideways,sideways-02,fold-2,"SPY, buy and hold",0.09996884,0.09923579
+sideways,sideways-02,fold-2,"Hive of seed 41",0.13905579,0.02533256
+sideways,sideways-02,fold-2,"Hive of seed 42",0.08414620,0.10536220
+sideways,sideways-02,fold-2,"Hive of seed 43",0.11970172,0.06978191
+sideways,sideways-02,fold-2,"Hive of seed 44",0.07049162,0.12149569
+sideways,sideways-02,fold-2,"Hive of seed 45",0.09693684,0.03143112
+sideways,sideways-02,fold-3,"The hive",0.08596609,0.10067235
+sideways,sideways-02,fold-3,"Equal weight, rebalanced daily",0.01709251,0.10029240
+sideways,sideways-02,fold-3,"Equal weight, never touched",0.01579159,0.10387412
+sideways,sideways-02,fold-3,"Inverse volatility",0.01245918,0.10149843
+sideways,sideways-02,fold-3,"Momentum, top quarter",-0.03066157,0.19259598
+sideways,sideways-02,fold-3,"Cash",-0.00994987,0.00994987
+sideways,sideways-02,fold-3,"SPY, buy and hold",-0.05668740,0.13163539
+sideways,sideways-02,fold-3,"Hive of seed 41",0.09646105,0.10456952
+sideways,sideways-02,fold-3,"Hive of seed 42",0.09219573,0.11257306
+sideways,sideways-02,fold-3,"Hive of seed 43",0.06885194,0.08408021
+sideways,sideways-02,fold-3,"Hive of seed 44",0.07200995,0.08274243
+sideways,sideways-02,fold-3,"Hive of seed 45",0.08568083,0.10016038
+sideways,sideways-03,fold-1,"The hive",-0.01843969,0.14562425
+sideways,sideways-03,fold-1,"Equal weight, rebalanced daily",-0.02050499,0.11070520
+sideways,sideways-03,fold-1,"Equal weight, never touched",-0.02050372,0.11143266
+sideways,sideways-03,fold-1,"Inverse volatility",-0.02647823,0.10863514
+sideways,sideways-03,fold-1,"Momentum, top quarter",0.00366345,0.11888005
+sideways,sideways-03,fold-1,"Cash",-0.00994987,0.00994987
+sideways,sideways-03,fold-1,"SPY, buy and hold",0.04426152,0.10539559
+sideways,sideways-03,fold-1,"Hive of seed 41",-0.01016228,0.13265693
+sideways,sideways-03,fold-1,"Hive of seed 42",-0.04081976,0.14955714
+sideways,sideways-03,fold-1,"Hive of seed 43",-0.00649802,0.14075431
+sideways,sideways-03,fold-1,"Hive of seed 44",-0.02494291,0.14277829
+sideways,sideways-03,fold-1,"Hive of seed 45",-0.02685141,0.16633533
+sideways,sideways-03,fold-2,"The hive",0.00079922,0.06625944
+sideways,sideways-03,fold-2,"Equal weight, rebalanced daily",0.02614908,0.06067318
+sideways,sideways-03,fold-2,"Equal weight, never touched",0.03069265,0.06022927
+sideways,sideways-03,fold-2,"Inverse volatility",0.01190660,0.05912569
+sideways,sideways-03,fold-2,"Momentum, top quarter",-0.07881377,0.12870816
+sideways,sideways-03,fold-2,"Cash",-0.00994987,0.00994987
+sideways,sideways-03,fold-2,"SPY, buy and hold",0.12090708,0.08215920
+sideways,sideways-03,fold-2,"Hive of seed 41",-0.00486337,0.06611457
+sideways,sideways-03,fold-2,"Hive of seed 42",0.00723257,0.06128925
+sideways,sideways-03,fold-2,"Hive of seed 43",-0.00821661,0.07457152
+sideways,sideways-03,fold-2,"Hive of seed 44",0.00301341,0.06854802
+sideways,sideways-03,fold-2,"Hive of seed 45",0.00169498,0.06810807
+sideways,sideways-03,fold-3,"The hive",-0.11671648,0.15492686
+sideways,sideways-03,fold-3,"Equal weight, rebalanced daily",-0.02806018,0.11550541
+sideways,sideways-03,fold-3,"Equal weight, never touched",-0.03082350,0.11841808
+sideways,sideways-03,fold-3,"Inverse volatility",-0.04431365,0.11414787
+sideways,sideways-03,fold-3,"Momentum, top quarter",-0.00781563,0.08239665
+sideways,sideways-03,fold-3,"Cash",-0.00994987,0.00994987
+sideways,sideways-03,fold-3,"SPY, buy and hold",-0.00923633,0.20449151
+sideways,sideways-03,fold-3,"Hive of seed 41",-0.12523648,0.16605228
+sideways,sideways-03,fold-3,"Hive of seed 42",-0.12026940,0.15794215
+sideways,sideways-03,fold-3,"Hive of seed 43",-0.10728545,0.14942037
+sideways,sideways-03,fold-3,"Hive of seed 44",-0.12003699,0.15647145
+sideways,sideways-03,fold-3,"Hive of seed 45",-0.11849189,0.15663840
+high-volatility,high-volatility-01,fold-1,"The hive",-0.14007562,0.18241841
+high-volatility,high-volatility-01,fold-1,"Equal weight, rebalanced daily",-0.37010806,0.41374756
+high-volatility,high-volatility-01,fold-1,"Equal weight, never touched",-0.37539360,0.41886486
+high-volatility,high-volatility-01,fold-1,"Inverse volatility",-0.36479632,0.41297017
+high-volatility,high-volatility-01,fold-1,"Momentum, top quarter",-0.30354637,0.42604733
+high-volatility,high-volatility-01,fold-1,"Cash",-0.00994987,0.00994987
+high-volatility,high-volatility-01,fold-1,"SPY, buy and hold",-0.49661354,0.53694242
+high-volatility,high-volatility-01,fold-1,"Hive of seed 41",-0.20953402,0.25252597
+high-volatility,high-volatility-01,fold-1,"Hive of seed 42",-0.10903448,0.14226109
+high-volatility,high-volatility-01,fold-1,"Hive of seed 43",-0.15710153,0.22310070
+high-volatility,high-volatility-01,fold-1,"Hive of seed 44",-0.13884988,0.18128010
+high-volatility,high-volatility-01,fold-1,"Hive of seed 45",-0.10710270,0.13383720
+high-volatility,high-volatility-01,fold-2,"The hive",0.19289040,0.09997260
+high-volatility,high-volatility-01,fold-2,"Equal weight, rebalanced daily",0.06111099,0.18234222
+high-volatility,high-volatility-01,fold-2,"Equal weight, never touched",0.05576445,0.18676594
+high-volatility,high-volatility-01,fold-2,"Inverse volatility",0.01126230,0.16861866
+high-volatility,high-volatility-01,fold-2,"Momentum, top quarter",-0.15795373,0.20358810
+high-volatility,high-volatility-01,fold-2,"Cash",-0.00994987,0.00994987
+high-volatility,high-volatility-01,fold-2,"SPY, buy and hold",-0.11806978,0.23275944
+high-volatility,high-volatility-01,fold-2,"Hive of seed 41",0.27149013,0.10182706
+high-volatility,high-volatility-01,fold-2,"Hive of seed 42",0.11703556,0.10317652
+high-volatility,high-volatility-01,fold-2,"Hive of seed 43",0.19702941,0.09972238
+high-volatility,high-volatility-01,fold-2,"Hive of seed 44",0.12041550,0.11387928
+high-volatility,high-volatility-01,fold-2,"Hive of seed 45",0.18498966,0.11473665
+high-volatility,high-volatility-01,fold-3,"The hive",-0.02539480,0.21853851
+high-volatility,high-volatility-01,fold-3,"Equal weight, rebalanced daily",-0.21777209,0.35783612
+high-volatility,high-volatility-01,fold-3,"Equal weight, never touched",-0.22357050,0.35782067
+high-volatility,high-volatility-01,fold-3,"Inverse volatility",-0.20919572,0.35146232
+high-volatility,high-volatility-01,fold-3,"Momentum, top quarter",-0.23867382,0.39194271
+high-volatility,high-volatility-01,fold-3,"Cash",-0.00994987,0.00994987
+high-volatility,high-volatility-01,fold-3,"SPY, buy and hold",-0.21496904,0.42875115
+high-volatility,high-volatility-01,fold-3,"Hive of seed 41",0.02442447,0.19213973
+high-volatility,high-volatility-01,fold-3,"Hive of seed 42",-0.04503311,0.24104103
+high-volatility,high-volatility-01,fold-3,"Hive of seed 43",-0.00433905,0.19699306
+high-volatility,high-volatility-01,fold-3,"Hive of seed 44",-0.10188876,0.25116782
+high-volatility,high-volatility-01,fold-3,"Hive of seed 45",-0.04189440,0.22775407
+high-volatility,high-volatility-02,fold-1,"The hive",0.00968312,0.02415088
+high-volatility,high-volatility-02,fold-1,"Equal weight, rebalanced daily",-0.18458157,0.24823963
+high-volatility,high-volatility-02,fold-1,"Equal weight, never touched",-0.19551782,0.25058138
+high-volatility,high-volatility-02,fold-1,"Inverse volatility",-0.12105116,0.21130968
+high-volatility,high-volatility-02,fold-1,"Momentum, top quarter",0.06085165,0.23884595
+high-volatility,high-volatility-02,fold-1,"Cash",-0.00994987,0.00994987
+high-volatility,high-volatility-02,fold-1,"SPY, buy and hold",-0.22628847,0.34000198
+high-volatility,high-volatility-02,fold-1,"Hive of seed 41",0.01063725,0.02298334
+high-volatility,high-volatility-02,fold-1,"Hive of seed 42",0.00505921,0.01135809
+high-volatility,high-volatility-02,fold-1,"Hive of seed 43",0.00608901,0.02198854
+high-volatility,high-volatility-02,fold-1,"Hive of seed 44",0.00977945,0.03801223
+high-volatility,high-volatility-02,fold-1,"Hive of seed 45",0.01857295,0.03969365
+high-volatility,high-volatility-02,fold-2,"The hive",-0.02641260,0.11107922
+high-volatility,high-volatility-02,fold-2,"Equal weight, rebalanced daily",0.11467534,0.19587033
+high-volatility,high-volatility-02,fold-2,"Equal weight, never touched",0.12017278,0.21006330
+high-volatility,high-volatility-02,fold-2,"Inverse volatility",0.08503129,0.19398598
+high-volatility,high-volatility-02,fold-2,"Momentum, top quarter",-0.19374613,0.32352841
+high-volatility,high-volatility-02,fold-2,"Cash",-0.00994987,0.00994987
+high-volatility,high-volatility-02,fold-2,"SPY, buy and hold",-0.08680998,0.19678886
+high-volatility,high-volatility-02,fold-2,"Hive of seed 41",-0.07024464,0.10657827
+high-volatility,high-volatility-02,fold-2,"Hive of seed 42",-0.11832527,0.16737787
+high-volatility,high-volatility-02,fold-2,"Hive of seed 43",-0.05158670,0.12142312
+high-volatility,high-volatility-02,fold-2,"Hive of seed 44",0.00441693,0.10651691
+high-volatility,high-volatility-02,fold-2,"Hive of seed 45",0.02568616,0.12180132
+high-volatility,high-volatility-02,fold-3,"The hive",-0.01768378,0.10748102
+high-volatility,high-volatility-02,fold-3,"Equal weight, rebalanced daily",0.11572125,0.14197964
+high-volatility,high-volatility-02,fold-3,"Equal weight, never touched",0.10229770,0.15051285
+high-volatility,high-volatility-02,fold-3,"Inverse volatility",0.14640602,0.14513286
+high-volatility,high-volatility-02,fold-3,"Momentum, top quarter",-0.01602638,0.19480929
+high-volatility,high-volatility-02,fold-3,"Cash",-0.00994987,0.00994987
+high-volatility,high-volatility-02,fold-3,"SPY, buy and hold",-0.08719326,0.20604265
+high-volatility,high-volatility-02,fold-3,"Hive of seed 41",-0.01885667,0.09385057
+high-volatility,high-volatility-02,fold-3,"Hive of seed 42",0.02061582,0.10555270
+high-volatility,high-volatility-02,fold-3,"Hive of seed 43",-0.02379441,0.12192266
+high-volatility,high-volatility-02,fold-3,"Hive of seed 44",-0.04385132,0.12312208
+high-volatility,high-volatility-02,fold-3,"Hive of seed 45",-0.03719184,0.10238881
+high-volatility,high-volatility-03,fold-1,"The hive",-0.00697893,0.19915437
+high-volatility,high-volatility-03,fold-1,"Equal weight, rebalanced daily",0.04692751,0.17161531
+high-volatility,high-volatility-03,fold-1,"Equal weight, never touched",0.05278040,0.17159164
+high-volatility,high-volatility-03,fold-1,"Inverse volatility",0.03960168,0.17515106
+high-volatility,high-volatility-03,fold-1,"Momentum, top quarter",0.21946204,0.17981270
+high-volatility,high-volatility-03,fold-1,"Cash",-0.00994987,0.00994987
+high-volatility,high-volatility-03,fold-1,"SPY, buy and hold",0.09734105,0.23290805
+high-volatility,high-volatility-03,fold-1,"Hive of seed 41",-0.00930147,0.17270466
+high-volatility,high-volatility-03,fold-1,"Hive of seed 42",0.00344578,0.20014048
+high-volatility,high-volatility-03,fold-1,"Hive of seed 43",0.00504174,0.20031911
+high-volatility,high-volatility-03,fold-1,"Hive of seed 44",-0.04848885,0.18607152
+high-volatility,high-volatility-03,fold-1,"Hive of seed 45",0.01354960,0.20887202
+high-volatility,high-volatility-03,fold-2,"The hive",0.11400128,0.07830134
+high-volatility,high-volatility-03,fold-2,"Equal weight, rebalanced daily",0.37165609,0.14330505
+high-volatility,high-volatility-03,fold-2,"Equal weight, never touched",0.35428226,0.14286516
+high-volatility,high-volatility-03,fold-2,"Inverse volatility",0.34232734,0.14208925
+high-volatility,high-volatility-03,fold-2,"Momentum, top quarter",0.30587362,0.21948882
+high-volatility,high-volatility-03,fold-2,"Cash",-0.00994987,0.00994987
+high-volatility,high-volatility-03,fold-2,"SPY, buy and hold",0.20451253,0.20384020
+high-volatility,high-volatility-03,fold-2,"Hive of seed 41",0.12424155,0.07448917
+high-volatility,high-volatility-03,fold-2,"Hive of seed 42",0.13702769,0.09149769
+high-volatility,high-volatility-03,fold-2,"Hive of seed 43",0.08698554,0.07283022
+high-volatility,high-volatility-03,fold-2,"Hive of seed 44",0.06636334,0.06963799
+high-volatility,high-volatility-03,fold-2,"Hive of seed 45",0.15834773,0.11520764
+high-volatility,high-volatility-03,fold-3,"The hive",-0.12418667,0.28777343
+high-volatility,high-volatility-03,fold-3,"Equal weight, rebalanced daily",-0.03343164,0.25327938
+high-volatility,high-volatility-03,fold-3,"Equal weight, never touched",-0.04793591,0.25672463
+high-volatility,high-volatility-03,fold-3,"Inverse volatility",-0.07399339,0.25021781
+high-volatility,high-volatility-03,fold-3,"Momentum, top quarter",-0.12596091,0.29161239
+high-volatility,high-volatility-03,fold-3,"Cash",-0.00994987,0.00994987
+high-volatility,high-volatility-03,fold-3,"SPY, buy and hold",-0.11908996,0.41099047
+high-volatility,high-volatility-03,fold-3,"Hive of seed 41",-0.14444646,0.28441909
+high-volatility,high-volatility-03,fold-3,"Hive of seed 42",-0.11975741,0.27994187
+high-volatility,high-volatility-03,fold-3,"Hive of seed 43",-0.15617515,0.31871188
+high-volatility,high-volatility-03,fold-3,"Hive of seed 44",-0.13119087,0.30296722
+high-volatility,high-volatility-03,fold-3,"Hive of seed 45",-0.07708684,0.27831150
+low-volatility,low-volatility-01,fold-1,"The hive",-0.04778698,0.06280146
+low-volatility,low-volatility-01,fold-1,"Equal weight, rebalanced daily",-0.02132789,0.02549726
+low-volatility,low-volatility-01,fold-1,"Equal weight, never touched",-0.02120577,0.02547228
+low-volatility,low-volatility-01,fold-1,"Inverse volatility",-0.02018285,0.02539826
+low-volatility,low-volatility-01,fold-1,"Momentum, top quarter",0.00085715,0.02028916
+low-volatility,low-volatility-01,fold-1,"Cash",-0.00994987,0.00994987
+low-volatility,low-volatility-01,fold-1,"SPY, buy and hold",-0.02741701,0.04644865
+low-volatility,low-volatility-01,fold-1,"Hive of seed 41",-0.05435388,0.07575419
+low-volatility,low-volatility-01,fold-1,"Hive of seed 42",-0.02957871,0.03661669
+low-volatility,low-volatility-01,fold-1,"Hive of seed 43",-0.06959793,0.08855140
+low-volatility,low-volatility-01,fold-1,"Hive of seed 44",-0.05002132,0.06819423
+low-volatility,low-volatility-01,fold-1,"Hive of seed 45",-0.02547618,0.03082706
+low-volatility,low-volatility-01,fold-2,"The hive",-0.01259178,0.02538155
+low-volatility,low-volatility-01,fold-2,"Equal weight, rebalanced daily",-0.00085777,0.02591415
+low-volatility,low-volatility-01,fold-2,"Equal weight, never touched",-0.00061897,0.02604556
+low-volatility,low-volatility-01,fold-2,"Inverse volatility",-0.00730111,0.02612973
+low-volatility,low-volatility-01,fold-2,"Momentum, top quarter",-0.01162019,0.03766609
+low-volatility,low-volatility-01,fold-2,"Cash",-0.00994987,0.00994987
+low-volatility,low-volatility-01,fold-2,"SPY, buy and hold",0.00026307,0.03937311
+low-volatility,low-volatility-01,fold-2,"Hive of seed 41",-0.01726037,0.02654987
+low-volatility,low-volatility-01,fold-2,"Hive of seed 42",-0.01125997,0.02483574
+low-volatility,low-volatility-01,fold-2,"Hive of seed 43",-0.01338104,0.02536247
+low-volatility,low-volatility-01,fold-2,"Hive of seed 44",-0.01369504,0.02673462
+low-volatility,low-volatility-01,fold-2,"Hive of seed 45",-0.01023765,0.02470632
+low-volatility,low-volatility-01,fold-3,"The hive",-0.00806404,0.02152940
+low-volatility,low-volatility-01,fold-3,"Equal weight, rebalanced daily",0.01102036,0.01482558
+low-volatility,low-volatility-01,fold-3,"Equal weight, never touched",0.01151616,0.01479175
+low-volatility,low-volatility-01,fold-3,"Inverse volatility",0.00941854,0.01352999
+low-volatility,low-volatility-01,fold-3,"Momentum, top quarter",-0.00762816,0.02167965
+low-volatility,low-volatility-01,fold-3,"Cash",-0.00994987,0.00994987
+low-volatility,low-volatility-01,fold-3,"SPY, buy and hold",-0.00198447,0.03920296
+low-volatility,low-volatility-01,fold-3,"Hive of seed 41",-0.00961902,0.02366225
+low-volatility,low-volatility-01,fold-3,"Hive of seed 42",-0.01880027,0.03102596
+low-volatility,low-volatility-01,fold-3,"Hive of seed 43",-0.00680267,0.01899476
+low-volatility,low-volatility-01,fold-3,"Hive of seed 44",-0.00378437,0.01628056
+low-volatility,low-volatility-01,fold-3,"Hive of seed 45",-0.00238911,0.01716168
+low-volatility,low-volatility-02,fold-1,"The hive",-0.02055076,0.03545886
+low-volatility,low-volatility-02,fold-1,"Equal weight, rebalanced daily",-0.01173548,0.03565352
+low-volatility,low-volatility-02,fold-1,"Equal weight, never touched",-0.01163528,0.03571676
+low-volatility,low-volatility-02,fold-1,"Inverse volatility",-0.01534327,0.03556663
+low-volatility,low-volatility-02,fold-1,"Momentum, top quarter",-0.00981020,0.03372065
+low-volatility,low-volatility-02,fold-1,"Cash",-0.00994987,0.00994987
+low-volatility,low-volatility-02,fold-1,"SPY, buy and hold",-0.00007434,0.02650792
+low-volatility,low-volatility-02,fold-1,"Hive of seed 41",-0.02038282,0.03710116
+low-volatility,low-volatility-02,fold-1,"Hive of seed 42",-0.02032180,0.03434087
+low-volatility,low-volatility-02,fold-1,"Hive of seed 43",-0.01926989,0.03590160
+low-volatility,low-volatility-02,fold-1,"Hive of seed 44",-0.02059100,0.03770094
+low-volatility,low-volatility-02,fold-1,"Hive of seed 45",-0.02655340,0.03995780
+low-volatility,low-volatility-02,fold-2,"The hive",0.02242375,0.02107231
+low-volatility,low-volatility-02,fold-2,"Equal weight, rebalanced daily",0.00733651,0.01301764
+low-volatility,low-volatility-02,fold-2,"Equal weight, never touched",0.00783843,0.01301735
+low-volatility,low-volatility-02,fold-2,"Inverse volatility",0.00980735,0.01305805
+low-volatility,low-volatility-02,fold-2,"Momentum, top quarter",0.03304743,0.02571035
+low-volatility,low-volatility-02,fold-2,"Cash",-0.00994987,0.00994987
+low-volatility,low-volatility-02,fold-2,"SPY, buy and hold",-0.02004181,0.02904509
+low-volatility,low-volatility-02,fold-2,"Hive of seed 41",0.01972730,0.01963836
+low-volatility,low-volatility-02,fold-2,"Hive of seed 42",0.02250578,0.02095673
+low-volatility,low-volatility-02,fold-2,"Hive of seed 43",0.01788226,0.01910199
+low-volatility,low-volatility-02,fold-2,"Hive of seed 44",0.02535559,0.02267957
+low-volatility,low-volatility-02,fold-2,"Hive of seed 45",0.02746133,0.02407117
+low-volatility,low-volatility-02,fold-3,"The hive",-0.01372924,0.02763896
+low-volatility,low-volatility-02,fold-3,"Equal weight, rebalanced daily",-0.02436548,0.04273909
+low-volatility,low-volatility-02,fold-3,"Equal weight, never touched",-0.02429074,0.04271701
+low-volatility,low-volatility-02,fold-3,"Inverse volatility",-0.03034389,0.04215646
+low-volatility,low-volatility-02,fold-3,"Momentum, top quarter",-0.01184267,0.03380300
+low-volatility,low-volatility-02,fold-3,"Cash",-0.00994987,0.00994987
+low-volatility,low-volatility-02,fold-3,"SPY, buy and hold",-0.03000992,0.05388769
+low-volatility,low-volatility-02,fold-3,"Hive of seed 41",-0.00914766,0.02255250
+low-volatility,low-volatility-02,fold-3,"Hive of seed 42",-0.01215221,0.02467280
+low-volatility,low-volatility-02,fold-3,"Hive of seed 43",-0.01377049,0.03126774
+low-volatility,low-volatility-02,fold-3,"Hive of seed 44",-0.01791687,0.03040092
+low-volatility,low-volatility-02,fold-3,"Hive of seed 45",-0.01683855,0.02988739
+low-volatility,low-volatility-03,fold-1,"The hive",-0.03536896,0.04724141
+low-volatility,low-volatility-03,fold-1,"Equal weight, rebalanced daily",0.01066614,0.01534178
+low-volatility,low-volatility-03,fold-1,"Equal weight, never touched",0.01094851,0.01511420
+low-volatility,low-volatility-03,fold-1,"Inverse volatility",0.00820565,0.01540494
+low-volatility,low-volatility-03,fold-1,"Momentum, top quarter",-0.02016434,0.05001493
+low-volatility,low-volatility-03,fold-1,"Cash",-0.00994987,0.00994987
+low-volatility,low-volatility-03,fold-1,"SPY, buy and hold",0.02112021,0.02726576
+low-volatility,low-volatility-03,fold-1,"Hive of seed 41",-0.03509604,0.04777685
+low-volatility,low-volatility-03,fold-1,"Hive of seed 42",-0.03706864,0.04911980
+low-volatility,low-volatility-03,fold-1,"Hive of seed 43",-0.02597457,0.04639413
+low-volatility,low-volatility-03,fold-1,"Hive of seed 44",-0.03718510,0.04698731
+low-volatility,low-volatility-03,fold-1,"Hive of seed 45",-0.04193759,0.05205690
+low-volatility,low-volatility-03,fold-2,"The hive",-0.01054025,0.01616951
+low-volatility,low-volatility-03,fold-2,"Equal weight, rebalanced daily",-0.00502381,0.01930168
+low-volatility,low-volatility-03,fold-2,"Equal weight, never touched",-0.00478247,0.01924681
+low-volatility,low-volatility-03,fold-2,"Inverse volatility",-0.00598481,0.01916804
+low-volatility,low-volatility-03,fold-2,"Momentum, top quarter",-0.01845777,0.02598054
+low-volatility,low-volatility-03,fold-2,"Cash",-0.00994987,0.00994987
+low-volatility,low-volatility-03,fold-2,"SPY, buy and hold",-0.01833980,0.03538668
+low-volatility,low-volatility-03,fold-2,"Hive of seed 41",-0.00912540,0.01709747
+low-volatility,low-volatility-03,fold-2,"Hive of seed 42",-0.01038598,0.01585782
+low-volatility,low-volatility-03,fold-2,"Hive of seed 43",-0.01166780,0.01611878
+low-volatility,low-volatility-03,fold-2,"Hive of seed 44",-0.01220115,0.01936068
+low-volatility,low-volatility-03,fold-2,"Hive of seed 45",-0.00942181,0.01661767
+low-volatility,low-volatility-03,fold-3,"The hive",-0.01688543,0.02374941
+low-volatility,low-volatility-03,fold-3,"Equal weight, rebalanced daily",-0.02012885,0.02587875
+low-volatility,low-volatility-03,fold-3,"Equal weight, never touched",-0.01957171,0.02513750
+low-volatility,low-volatility-03,fold-3,"Inverse volatility",-0.01631075,0.02412408
+low-volatility,low-volatility-03,fold-3,"Momentum, top quarter",-0.01077883,0.02869998
+low-volatility,low-volatility-03,fold-3,"Cash",-0.00994987,0.00994987
+low-volatility,low-volatility-03,fold-3,"SPY, buy and hold",-0.04053802,0.05090888
+low-volatility,low-volatility-03,fold-3,"Hive of seed 41",-0.01757500,0.02422259
+low-volatility,low-volatility-03,fold-3,"Hive of seed 42",-0.01581077,0.02352808
+low-volatility,low-volatility-03,fold-3,"Hive of seed 43",-0.01634379,0.02360413
+low-volatility,low-volatility-03,fold-3,"Hive of seed 44",-0.01714778,0.02387903
+low-volatility,low-volatility-03,fold-3,"Hive of seed 45",-0.01761372,0.02350579
+regime-switching,regime-switching-01,fold-1,"The hive",-0.01573554,0.21819336
+regime-switching,regime-switching-01,fold-1,"Equal weight, rebalanced daily",-0.10802709,0.24309800
+regime-switching,regime-switching-01,fold-1,"Equal weight, never touched",-0.11369393,0.24802739
+regime-switching,regime-switching-01,fold-1,"Inverse volatility",-0.10261118,0.24203536
+regime-switching,regime-switching-01,fold-1,"Momentum, top quarter",-0.23750153,0.33620054
+regime-switching,regime-switching-01,fold-1,"Cash",-0.00994987,0.00994987
+regime-switching,regime-switching-01,fold-1,"SPY, buy and hold",-0.01652699,0.26048348
+regime-switching,regime-switching-01,fold-1,"Hive of seed 41",-0.03434155,0.22659246
+regime-switching,regime-switching-01,fold-1,"Hive of seed 42",-0.00812965,0.22154059
+regime-switching,regime-switching-01,fold-1,"Hive of seed 43",-0.01066234,0.21471829
+regime-switching,regime-switching-01,fold-1,"Hive of seed 44",-0.03057701,0.22202015
+regime-switching,regime-switching-01,fold-1,"Hive of seed 45",-0.02673517,0.20996299
+regime-switching,regime-switching-01,fold-2,"The hive",-0.09826289,0.12215451
+regime-switching,regime-switching-01,fold-2,"Equal weight, rebalanced daily",-0.03780865,0.07914559
+regime-switching,regime-switching-01,fold-2,"Equal weight, never touched",-0.04135161,0.08783420
+regime-switching,regime-switching-01,fold-2,"Inverse volatility",-0.02087987,0.07972451
+regime-switching,regime-switching-01,fold-2,"Momentum, top quarter",-0.07204233,0.19361447
+regime-switching,regime-switching-01,fold-2,"Cash",-0.00994987,0.00994987
+regime-switching,regime-switching-01,fold-2,"SPY, buy and hold",-0.13848267,0.21678241
+regime-switching,regime-switching-01,fold-2,"Hive of seed 41",-0.10781367,0.12912663
+regime-switching,regime-switching-01,fold-2,"Hive of seed 42",-0.08600155,0.10648310
+regime-switching,regime-switching-01,fold-2,"Hive of seed 43",-0.08528442,0.11651862
+regime-switching,regime-switching-01,fold-2,"Hive of seed 44",-0.11769786,0.14409495
+regime-switching,regime-switching-01,fold-2,"Hive of seed 45",-0.09864418,0.11867119
+regime-switching,regime-switching-01,fold-3,"The hive",0.00771988,0.05866219
+regime-switching,regime-switching-01,fold-3,"Equal weight, rebalanced daily",0.01757037,0.06915192
+regime-switching,regime-switching-01,fold-3,"Equal weight, never touched",0.01415716,0.07061274
+regime-switching,regime-switching-01,fold-3,"Inverse volatility",0.02550823,0.06937264
+regime-switching,regime-switching-01,fold-3,"Momentum, top quarter",0.04671694,0.10568586
+regime-switching,regime-switching-01,fold-3,"Cash",-0.00994987,0.00994987
+regime-switching,regime-switching-01,fold-3,"SPY, buy and hold",0.02206483,0.11320678
+regime-switching,regime-switching-01,fold-3,"Hive of seed 41",0.00968004,0.05939970
+regime-switching,regime-switching-01,fold-3,"Hive of seed 42",0.01528232,0.05754187
+regime-switching,regime-switching-01,fold-3,"Hive of seed 43",0.00763910,0.06101725
+regime-switching,regime-switching-01,fold-3,"Hive of seed 44",0.00397064,0.06383821
+regime-switching,regime-switching-01,fold-3,"Hive of seed 45",-0.00545367,0.06573805
+regime-switching,regime-switching-02,fold-1,"The hive",-0.28812810,0.35957205
+regime-switching,regime-switching-02,fold-1,"Equal weight, rebalanced daily",-0.25669881,0.33437884
+regime-switching,regime-switching-02,fold-1,"Equal weight, never touched",-0.25694646,0.33427684
+regime-switching,regime-switching-02,fold-1,"Inverse volatility",-0.25551555,0.30499422
+regime-switching,regime-switching-02,fold-1,"Momentum, top quarter",-0.23869408,0.29397693
+regime-switching,regime-switching-02,fold-1,"Cash",-0.00994987,0.00994987
+regime-switching,regime-switching-02,fold-1,"SPY, buy and hold",-0.26759056,0.38019359
+regime-switching,regime-switching-02,fold-1,"Hive of seed 41",-0.30473806,0.37573820
+regime-switching,regime-switching-02,fold-1,"Hive of seed 42",-0.27182979,0.33963012
+regime-switching,regime-switching-02,fold-1,"Hive of seed 43",-0.28095961,0.35012900
+regime-switching,regime-switching-02,fold-1,"Hive of seed 44",-0.29576823,0.37077447
+regime-switching,regime-switching-02,fold-1,"Hive of seed 45",-0.32027959,0.39258926
+regime-switching,regime-switching-02,fold-2,"The hive",0.08110452,0.05038117
+regime-switching,regime-switching-02,fold-2,"Equal weight, rebalanced daily",0.06856189,0.06400667
+regime-switching,regime-switching-02,fold-2,"Equal weight, never touched",0.07444525,0.06224622
+regime-switching,regime-switching-02,fold-2,"Inverse volatility",0.07000063,0.06366937
+regime-switching,regime-switching-02,fold-2,"Momentum, top quarter",0.28260140,0.05835217
+regime-switching,regime-switching-02,fold-2,"Cash",-0.00994987,0.00994987
+regime-switching,regime-switching-02,fold-2,"SPY, buy and hold",-0.14667018,0.26681888
+regime-switching,regime-switching-02,fold-2,"Hive of seed 41",0.03814344,0.10004557
+regime-switching,regime-switching-02,fold-2,"Hive of seed 42",0.05284778,0.05634452
+regime-switching,regime-switching-02,fold-2,"Hive of seed 43",0.11758365,0.06567556
+regime-switching,regime-switching-02,fold-2,"Hive of seed 44",0.06268529,0.06891312
+regime-switching,regime-switching-02,fold-2,"Hive of seed 45",0.03864605,0.06930400
+regime-switching,regime-switching-02,fold-3,"The hive",0.03143653,0.02231845
+regime-switching,regime-switching-02,fold-3,"Equal weight, rebalanced daily",0.13606892,0.08261387
+regime-switching,regime-switching-02,fold-3,"Equal weight, never touched",0.13455785,0.08173324
+regime-switching,regime-switching-02,fold-3,"Inverse volatility",0.12239406,0.08308976
+regime-switching,regime-switching-02,fold-3,"Momentum, top quarter",0.18061029,0.09887882
+regime-switching,regime-switching-02,fold-3,"Cash",-0.00994987,0.00994987
+regime-switching,regime-switching-02,fold-3,"SPY, buy and hold",0.13477040,0.13140273
+regime-switching,regime-switching-02,fold-3,"Hive of seed 41",0.04784880,0.02261659
+regime-switching,regime-switching-02,fold-3,"Hive of seed 42",0.01574709,0.02608416
+regime-switching,regime-switching-02,fold-3,"Hive of seed 43",0.04523361,0.03089244
+regime-switching,regime-switching-02,fold-3,"Hive of seed 44",0.01612900,0.01844885
+regime-switching,regime-switching-02,fold-3,"Hive of seed 45",0.02499566,0.01263407
+regime-switching,regime-switching-03,fold-1,"The hive",-0.20786052,0.39626017
+regime-switching,regime-switching-03,fold-1,"Equal weight, rebalanced daily",-0.02660995,0.28532052
+regime-switching,regime-switching-03,fold-1,"Equal weight, never touched",-0.01253249,0.27370039
+regime-switching,regime-switching-03,fold-1,"Inverse volatility",-0.01165006,0.28246151
+regime-switching,regime-switching-03,fold-1,"Momentum, top quarter",0.39447447,0.12732883
+regime-switching,regime-switching-03,fold-1,"Cash",-0.00994987,0.00994987
+regime-switching,regime-switching-03,fold-1,"SPY, buy and hold",-0.26272456,0.44218503
+regime-switching,regime-switching-03,fold-1,"Hive of seed 41",-0.13067050,0.34250290
+regime-switching,regime-switching-03,fold-1,"Hive of seed 42",-0.15010165,0.36528371
+regime-switching,regime-switching-03,fold-1,"Hive of seed 43",-0.26291205,0.43256397
+regime-switching,regime-switching-03,fold-1,"Hive of seed 44",-0.24543215,0.43150156
+regime-switching,regime-switching-03,fold-1,"Hive of seed 45",-0.23395068,0.42975921
+regime-switching,regime-switching-03,fold-2,"The hive",0.03597238,0.11140598
+regime-switching,regime-switching-03,fold-2,"Equal weight, rebalanced daily",-0.00324541,0.08587233
+regime-switching,regime-switching-03,fold-2,"Equal weight, never touched",0.00402941,0.08115525
+regime-switching,regime-switching-03,fold-2,"Inverse volatility",-0.02141730,0.08880360
+regime-switching,regime-switching-03,fold-2,"Momentum, top quarter",-0.03873980,0.12642780
+regime-switching,regime-switching-03,fold-2,"Cash",-0.00994987,0.00994987
+regime-switching,regime-switching-03,fold-2,"SPY, buy and hold",0.08938939,0.08363634
+regime-switching,regime-switching-03,fold-2,"Hive of seed 41",0.07120275,0.13115177
+regime-switching,regime-switching-03,fold-2,"Hive of seed 42",-0.02286871,0.10059065
+regime-switching,regime-switching-03,fold-2,"Hive of seed 43",0.03962243,0.10011914
+regime-switching,regime-switching-03,fold-2,"Hive of seed 44",0.00127185,0.08536253
+regime-switching,regime-switching-03,fold-2,"Hive of seed 45",0.02791102,0.10341083
+regime-switching,regime-switching-03,fold-3,"The hive",-0.00750947,0.06937179
+regime-switching,regime-switching-03,fold-3,"Equal weight, rebalanced daily",0.02948309,0.04753232
+regime-switching,regime-switching-03,fold-3,"Equal weight, never touched",0.03065577,0.04748060
+regime-switching,regime-switching-03,fold-3,"Inverse volatility",0.01499961,0.04837693
+regime-switching,regime-switching-03,fold-3,"Momentum, top quarter",0.04487193,0.07982762
+regime-switching,regime-switching-03,fold-3,"Cash",-0.00994987,0.00994987
+regime-switching,regime-switching-03,fold-3,"SPY, buy and hold",0.13775281,0.06659604
+regime-switching,regime-switching-03,fold-3,"Hive of seed 41",-0.02587887,0.07697174
+regime-switching,regime-switching-03,fold-3,"Hive of seed 42",0.01541402,0.05591794
+regime-switching,regime-switching-03,fold-3,"Hive of seed 43",0.01638099,0.05679865
+regime-switching,regime-switching-03,fold-3,"Hive of seed 44",0.00203903,0.07441360
+regime-switching,regime-switching-03,fold-3,"Hive of seed 45",-0.03344116,0.08781943
+cross-sectional,cross-sectional-01,fold-1,"The hive",0.00697975,0.04405518
+cross-sectional,cross-sectional-01,fold-1,"Equal weight, rebalanced daily",0.09557956,0.10266846
+cross-sectional,cross-sectional-01,fold-1,"Equal weight, never touched",0.09013651,0.10428491
+cross-sectional,cross-sectional-01,fold-1,"Inverse volatility",0.04860158,0.10631714
+cross-sectional,cross-sectional-01,fold-1,"Momentum, top quarter",-0.05099234,0.18163537
+cross-sectional,cross-sectional-01,fold-1,"Cash",-0.00994987,0.00994987
+cross-sectional,cross-sectional-01,fold-1,"SPY, buy and hold",0.13805259,0.09042279
+cross-sectional,cross-sectional-01,fold-1,"Hive of seed 41",0.00700258,0.02837213
+cross-sectional,cross-sectional-01,fold-1,"Hive of seed 42",-0.00258554,0.03703702
+cross-sectional,cross-sectional-01,fold-1,"Hive of seed 43",0.01386102,0.04767550
+cross-sectional,cross-sectional-01,fold-1,"Hive of seed 44",0.00716769,0.07287077
+cross-sectional,cross-sectional-01,fold-1,"Hive of seed 45",0.00515310,0.01343956
+cross-sectional,cross-sectional-01,fold-2,"The hive",0.19000346,0.05103346
+cross-sectional,cross-sectional-01,fold-2,"Equal weight, rebalanced daily",0.10366181,0.05451603
+cross-sectional,cross-sectional-01,fold-2,"Equal weight, never touched",0.10822841,0.05542005
+cross-sectional,cross-sectional-01,fold-2,"Inverse volatility",0.09926956,0.05548312
+cross-sectional,cross-sectional-01,fold-2,"Momentum, top quarter",0.35456156,0.08604803
+cross-sectional,cross-sectional-01,fold-2,"Cash",-0.00994987,0.00994987
+cross-sectional,cross-sectional-01,fold-2,"SPY, buy and hold",0.06566330,0.15552044
+cross-sectional,cross-sectional-01,fold-2,"Hive of seed 41",0.17781080,0.04988484
+cross-sectional,cross-sectional-01,fold-2,"Hive of seed 42",0.18734271,0.06844545
+cross-sectional,cross-sectional-01,fold-2,"Hive of seed 43",0.22074530,0.05132224
+cross-sectional,cross-sectional-01,fold-2,"Hive of seed 44",0.17869259,0.05086520
+cross-sectional,cross-sectional-01,fold-2,"Hive of seed 45",0.17573653,0.06650085
+cross-sectional,cross-sectional-01,fold-3,"The hive",-0.15661734,0.17860738
+cross-sectional,cross-sectional-01,fold-3,"Equal weight, rebalanced daily",-0.12039833,0.13742702
+cross-sectional,cross-sectional-01,fold-3,"Equal weight, never touched",-0.12368306,0.14075915
+cross-sectional,cross-sectional-01,fold-3,"Inverse volatility",-0.12537118,0.13289248
+cross-sectional,cross-sectional-01,fold-3,"Momentum, top quarter",-0.28336136,0.31115109
+cross-sectional,cross-sectional-01,fold-3,"Cash",-0.00994987,0.00994987
+cross-sectional,cross-sectional-01,fold-3,"SPY, buy and hold",-0.08835235,0.18700897
+cross-sectional,cross-sectional-01,fold-3,"Hive of seed 41",-0.10873223,0.13540893
+cross-sectional,cross-sectional-01,fold-3,"Hive of seed 42",-0.19061771,0.20753814
+cross-sectional,cross-sectional-01,fold-3,"Hive of seed 43",-0.16921237,0.19512208
+cross-sectional,cross-sectional-01,fold-3,"Hive of seed 44",-0.18762575,0.20966108
+cross-sectional,cross-sectional-01,fold-3,"Hive of seed 45",-0.14068175,0.15628256
+cross-sectional,cross-sectional-02,fold-1,"The hive",0.19226714,0.08401430
+cross-sectional,cross-sectional-02,fold-1,"Equal weight, rebalanced daily",0.15275060,0.03673179
+cross-sectional,cross-sectional-02,fold-1,"Equal weight, never touched",0.14925953,0.03769725
+cross-sectional,cross-sectional-02,fold-1,"Inverse volatility",0.14577728,0.03379204
+cross-sectional,cross-sectional-02,fold-1,"Momentum, top quarter",0.18763051,0.10940940
+cross-sectional,cross-sectional-02,fold-1,"Cash",-0.00994987,0.00994987
+cross-sectional,cross-sectional-02,fold-1,"SPY, buy and hold",0.19845320,0.11028452
+cross-sectional,cross-sectional-02,fold-1,"Hive of seed 41",0.20288162,0.08293474
+cross-sectional,cross-sectional-02,fold-1,"Hive of seed 42",0.19220461,0.08667871
+cross-sectional,cross-sectional-02,fold-1,"Hive of seed 43",0.21066458,0.07610489
+cross-sectional,cross-sectional-02,fold-1,"Hive of seed 44",0.16844927,0.09218059
+cross-sectional,cross-sectional-02,fold-1,"Hive of seed 45",0.17728163,0.08405907
+cross-sectional,cross-sectional-02,fold-2,"The hive",-0.02474139,0.08674098
+cross-sectional,cross-sectional-02,fold-2,"Equal weight, rebalanced daily",0.13684204,0.03537741
+cross-sectional,cross-sectional-02,fold-2,"Equal weight, never touched",0.16385980,0.03324431
+cross-sectional,cross-sectional-02,fold-2,"Inverse volatility",0.12919188,0.03263293
+cross-sectional,cross-sectional-02,fold-2,"Momentum, top quarter",0.25496467,0.10029041
+cross-sectional,cross-sectional-02,fold-2,"Cash",-0.00994987,0.00994987
+cross-sectional,cross-sectional-02,fold-2,"SPY, buy and hold",-0.06972392,0.16885122
+cross-sectional,cross-sectional-02,fold-2,"Hive of seed 41",-0.01465241,0.08294625
+cross-sectional,cross-sectional-02,fold-2,"Hive of seed 42",0.03040535,0.05773266
+cross-sectional,cross-sectional-02,fold-2,"Hive of seed 43",-0.05199323,0.09522759
+cross-sectional,cross-sectional-02,fold-2,"Hive of seed 44",0.02699051,0.08218233
+cross-sectional,cross-sectional-02,fold-2,"Hive of seed 45",-0.07375247,0.11150836
+cross-sectional,cross-sectional-02,fold-3,"The hive",-0.12228997,0.12228997
+cross-sectional,cross-sectional-02,fold-3,"Equal weight, rebalanced daily",-0.14897252,0.14897252
+cross-sectional,cross-sectional-02,fold-3,"Equal weight, never touched",-0.14250978,0.14250978
+cross-sectional,cross-sectional-02,fold-3,"Inverse volatility",-0.12899501,0.12899501
+cross-sectional,cross-sectional-02,fold-3,"Momentum, top quarter",-0.04205421,0.13525347
+cross-sectional,cross-sectional-02,fold-3,"Cash",-0.00994987,0.00994987
+cross-sectional,cross-sectional-02,fold-3,"SPY, buy and hold",-0.25077348,0.27410384
+cross-sectional,cross-sectional-02,fold-3,"Hive of seed 41",-0.13815821,0.13815821
+cross-sectional,cross-sectional-02,fold-3,"Hive of seed 42",-0.11378990,0.11378990
+cross-sectional,cross-sectional-02,fold-3,"Hive of seed 43",-0.17630493,0.17777285
+cross-sectional,cross-sectional-02,fold-3,"Hive of seed 44",-0.10654351,0.10654351
+cross-sectional,cross-sectional-02,fold-3,"Hive of seed 45",-0.10444643,0.10444643
+cross-sectional,cross-sectional-03,fold-1,"The hive",0.18564666,0.04088295
+cross-sectional,cross-sectional-03,fold-1,"Equal weight, rebalanced daily",0.12196261,0.03661087
+cross-sectional,cross-sectional-03,fold-1,"Equal weight, never touched",0.12541292,0.03571327
+cross-sectional,cross-sectional-03,fold-1,"Inverse volatility",0.13630237,0.03557385
+cross-sectional,cross-sectional-03,fold-1,"Momentum, top quarter",0.05514122,0.09258213
+cross-sectional,cross-sectional-03,fold-1,"Cash",-0.00994987,0.00994987
+cross-sectional,cross-sectional-03,fold-1,"SPY, buy and hold",0.05948690,0.08970319
+cross-sectional,cross-sectional-03,fold-1,"Hive of seed 41",0.17630974,0.05604745
+cross-sectional,cross-sectional-03,fold-1,"Hive of seed 42",0.18067889,0.03529497
+cross-sectional,cross-sectional-03,fold-1,"Hive of seed 43",0.14013720,0.06129578
+cross-sectional,cross-sectional-03,fold-1,"Hive of seed 44",0.18392409,0.03469791
+cross-sectional,cross-sectional-03,fold-1,"Hive of seed 45",0.18367957,0.03320033
+cross-sectional,cross-sectional-03,fold-2,"The hive",-0.02751373,0.14509869
+cross-sectional,cross-sectional-03,fold-2,"Equal weight, rebalanced daily",-0.07629891,0.15009433
+cross-sectional,cross-sectional-03,fold-2,"Equal weight, never touched",-0.08099547,0.15221996
+cross-sectional,cross-sectional-03,fold-2,"Inverse volatility",-0.06533859,0.13645729
+cross-sectional,cross-sectional-03,fold-2,"Momentum, top quarter",-0.03099509,0.16301918
+cross-sectional,cross-sectional-03,fold-2,"Cash",-0.00994987,0.00994987
+cross-sectional,cross-sectional-03,fold-2,"SPY, buy and hold",-0.11962540,0.24218325
+cross-sectional,cross-sectional-03,fold-2,"Hive of seed 41",-0.02911883,0.14654124
+cross-sectional,cross-sectional-03,fold-2,"Hive of seed 42",-0.03945101,0.14760878
+cross-sectional,cross-sectional-03,fold-2,"Hive of seed 43",0.00653900,0.12535490
+cross-sectional,cross-sectional-03,fold-2,"Hive of seed 44",-0.03727252,0.15291371
+cross-sectional,cross-sectional-03,fold-2,"Hive of seed 45",-0.03943849,0.15454106
+cross-sectional,cross-sectional-03,fold-3,"The hive",-0.12022606,0.14686939
+cross-sectional,cross-sectional-03,fold-3,"Equal weight, rebalanced daily",0.02926094,0.07031479
+cross-sectional,cross-sectional-03,fold-3,"Equal weight, never touched",0.03605818,0.06981123
+cross-sectional,cross-sectional-03,fold-3,"Inverse volatility",0.03517266,0.06912887
+cross-sectional,cross-sectional-03,fold-3,"Momentum, top quarter",-0.03679727,0.15419460
+cross-sectional,cross-sectional-03,fold-3,"Cash",-0.00994987,0.00994987
+cross-sectional,cross-sectional-03,fold-3,"SPY, buy and hold",0.14962320,0.09106932
+cross-sectional,cross-sectional-03,fold-3,"Hive of seed 41",-0.13831153,0.16917870
+cross-sectional,cross-sectional-03,fold-3,"Hive of seed 42",-0.09672308,0.13649629
+cross-sectional,cross-sectional-03,fold-3,"Hive of seed 43",-0.10826467,0.14413176
+cross-sectional,cross-sectional-03,fold-3,"Hive of seed 44",-0.13211021,0.15774638
+cross-sectional,cross-sectional-03,fold-3,"Hive of seed 45",-0.10957588,0.14774934
+correlated-stress,correlated-stress-01,fold-1,"The hive",0.01119470,0.03230597
+correlated-stress,correlated-stress-01,fold-1,"Equal weight, rebalanced daily",-0.13125180,0.26152829
+correlated-stress,correlated-stress-01,fold-1,"Equal weight, never touched",-0.13263880,0.26307329
+correlated-stress,correlated-stress-01,fold-1,"Inverse volatility",-0.16313154,0.26297736
+correlated-stress,correlated-stress-01,fold-1,"Momentum, top quarter",-0.15106467,0.27838938
+correlated-stress,correlated-stress-01,fold-1,"Cash",-0.00994987,0.00994987
+correlated-stress,correlated-stress-01,fold-1,"SPY, buy and hold",-0.05318412,0.28588004
+correlated-stress,correlated-stress-01,fold-1,"Hive of seed 41",0.03666368,0.04298536
+correlated-stress,correlated-stress-01,fold-1,"Hive of seed 42",-0.02040451,0.04363809
+correlated-stress,correlated-stress-01,fold-1,"Hive of seed 43",0.03091405,0.04772179
+correlated-stress,correlated-stress-01,fold-1,"Hive of seed 44",0.00615655,0.02261951
+correlated-stress,correlated-stress-01,fold-1,"Hive of seed 45",-0.01036101,0.03968497
+correlated-stress,correlated-stress-01,fold-2,"The hive",-0.00700293,0.00700293
+correlated-stress,correlated-stress-01,fold-2,"Equal weight, rebalanced daily",0.12557548,0.10189013
+correlated-stress,correlated-stress-01,fold-2,"Equal weight, never touched",0.13793867,0.10121065
+correlated-stress,correlated-stress-01,fold-2,"Inverse volatility",0.15842950,0.07747733
+correlated-stress,correlated-stress-01,fold-2,"Momentum, top quarter",0.15327319,0.08943447
+correlated-stress,correlated-stress-01,fold-2,"Cash",-0.00994987,0.00994987
+correlated-stress,correlated-stress-01,fold-2,"SPY, buy and hold",0.02622595,0.11543593
+correlated-stress,correlated-stress-01,fold-2,"Hive of seed 41",-0.00994987,0.00994987
+correlated-stress,correlated-stress-01,fold-2,"Hive of seed 42",0.00426150,0.00861371
+correlated-stress,correlated-stress-01,fold-2,"Hive of seed 43",-0.00994987,0.00994987
+correlated-stress,correlated-stress-01,fold-2,"Hive of seed 44",0.01233048,0.00912668
+correlated-stress,correlated-stress-01,fold-2,"Hive of seed 45",-0.00994987,0.00994987
+correlated-stress,correlated-stress-01,fold-3,"The hive",0.00357162,0.00467180
+correlated-stress,correlated-stress-01,fold-3,"Equal weight, rebalanced daily",0.28157175,0.12757943
+correlated-stress,correlated-stress-01,fold-3,"Equal weight, never touched",0.28478674,0.12780507
+correlated-stress,correlated-stress-01,fold-3,"Inverse volatility",0.26784326,0.11857425
+correlated-stress,correlated-stress-01,fold-3,"Momentum, top quarter",0.30007963,0.08314993
+correlated-stress,correlated-stress-01,fold-3,"Cash",-0.00994987,0.00994987
+correlated-stress,correlated-stress-01,fold-3,"SPY, buy and hold",0.17320506,0.14959467
+correlated-stress,correlated-stress-01,fold-3,"Hive of seed 41",0.00890484,0.00835116
+correlated-stress,correlated-stress-01,fold-3,"Hive of seed 42",0.00186166,0.00416196
+correlated-stress,correlated-stress-01,fold-3,"Hive of seed 43",0.00359751,0.00460841
+correlated-stress,correlated-stress-01,fold-3,"Hive of seed 44",0.00511599,0.00525794
+correlated-stress,correlated-stress-01,fold-3,"Hive of seed 45",-0.00206959,0.00397888
+correlated-stress,correlated-stress-02,fold-1,"The hive",-0.07464605,0.11029598
+correlated-stress,correlated-stress-02,fold-1,"Equal weight, rebalanced daily",-0.19715259,0.26570520
+correlated-stress,correlated-stress-02,fold-1,"Equal weight, never touched",-0.19728711,0.26716531
+correlated-stress,correlated-stress-02,fold-1,"Inverse volatility",-0.20258019,0.26546312
+correlated-stress,correlated-stress-02,fold-1,"Momentum, top quarter",-0.20496363,0.30158998
+correlated-stress,correlated-stress-02,fold-1,"Cash",-0.00994987,0.00994987
+correlated-stress,correlated-stress-02,fold-1,"SPY, buy and hold",-0.14286403,0.25565251
+correlated-stress,correlated-stress-02,fold-1,"Hive of seed 41",-0.09560061,0.12398155
+correlated-stress,correlated-stress-02,fold-1,"Hive of seed 42",-0.07399827,0.11636045
+correlated-stress,correlated-stress-02,fold-1,"Hive of seed 43",-0.07664395,0.11427214
+correlated-stress,correlated-stress-02,fold-1,"Hive of seed 44",-0.09342368,0.12402600
+correlated-stress,correlated-stress-02,fold-1,"Hive of seed 45",-0.03112167,0.07254215
+correlated-stress,correlated-stress-02,fold-2,"The hive",0.02267702,0.07460674
+correlated-stress,correlated-stress-02,fold-2,"Equal weight, rebalanced daily",-0.02398480,0.15492574
+correlated-stress,correlated-stress-02,fold-2,"Equal weight, never touched",-0.02084536,0.15532635
+correlated-stress,correlated-stress-02,fold-2,"Inverse volatility",0.00507482,0.15218360
+correlated-stress,correlated-stress-02,fold-2,"Momentum, top quarter",0.07210862,0.13588971
+correlated-stress,correlated-stress-02,fold-2,"Cash",-0.00994987,0.00994987
+correlated-stress,correlated-stress-02,fold-2,"SPY, buy and hold",-0.16810597,0.22222739
+correlated-stress,correlated-stress-02,fold-2,"Hive of seed 41",0.02188569,0.08374220
+correlated-stress,correlated-stress-02,fold-2,"Hive of seed 42",0.02737283,0.05935421
+correlated-stress,correlated-stress-02,fold-2,"Hive of seed 43",0.02154905,0.06683069
+correlated-stress,correlated-stress-02,fold-2,"Hive of seed 44",0.02841346,0.06630050
+correlated-stress,correlated-stress-02,fold-2,"Hive of seed 45",0.01572375,0.09465572
+correlated-stress,correlated-stress-02,fold-3,"The hive",-0.05142466,0.09878780
+correlated-stress,correlated-stress-02,fold-3,"Equal weight, rebalanced daily",-0.25944879,0.30372411
+correlated-stress,correlated-stress-02,fold-3,"Equal weight, never touched",-0.25971608,0.30517902
+correlated-stress,correlated-stress-02,fold-3,"Inverse volatility",-0.23246201,0.28049217
+correlated-stress,correlated-stress-02,fold-3,"Momentum, top quarter",-0.27429160,0.33841160
+correlated-stress,correlated-stress-02,fold-3,"Cash",-0.00994987,0.00994987
+correlated-stress,correlated-stress-02,fold-3,"SPY, buy and hold",-0.25289016,0.30342539
+correlated-stress,correlated-stress-02,fold-3,"Hive of seed 41",-0.00471638,0.08630894
+correlated-stress,correlated-stress-02,fold-3,"Hive of seed 42",-0.07841836,0.14357035
+correlated-stress,correlated-stress-02,fold-3,"Hive of seed 43",-0.17197445,0.22711214
+correlated-stress,correlated-stress-02,fold-3,"Hive of seed 44",-0.05554065,0.10339937
+correlated-stress,correlated-stress-02,fold-3,"Hive of seed 45",-0.02084267,0.09218536
+correlated-stress,correlated-stress-03,fold-1,"The hive",-0.03252211,0.06664081
+correlated-stress,correlated-stress-03,fold-1,"Equal weight, rebalanced daily",-0.07987478,0.22478998
+correlated-stress,correlated-stress-03,fold-1,"Equal weight, never touched",-0.07715826,0.22467383
+correlated-stress,correlated-stress-03,fold-1,"Inverse volatility",-0.08440787,0.21545906
+correlated-stress,correlated-stress-03,fold-1,"Momentum, top quarter",0.06933247,0.18470855
+correlated-stress,correlated-stress-03,fold-1,"Cash",-0.00994987,0.00994987
+correlated-stress,correlated-stress-03,fold-1,"SPY, buy and hold",-0.12290912,0.24672251
+correlated-stress,correlated-stress-03,fold-1,"Hive of seed 41",-0.05711348,0.06855581
+correlated-stress,correlated-stress-03,fold-1,"Hive of seed 42",-0.01276418,0.07999350
+correlated-stress,correlated-stress-03,fold-1,"Hive of seed 43",-0.02892630,0.06121892
+correlated-stress,correlated-stress-03,fold-1,"Hive of seed 44",-0.02639889,0.08511160
+correlated-stress,correlated-stress-03,fold-1,"Hive of seed 45",-0.03570893,0.05929618
+correlated-stress,correlated-stress-03,fold-2,"The hive",0.06777179,0.06042609
+correlated-stress,correlated-stress-03,fold-2,"Equal weight, rebalanced daily",-0.02075443,0.14930050
+correlated-stress,correlated-stress-03,fold-2,"Equal weight, never touched",-0.01921630,0.15015994
+correlated-stress,correlated-stress-03,fold-2,"Inverse volatility",0.02849309,0.14707498
+correlated-stress,correlated-stress-03,fold-2,"Momentum, top quarter",-0.08605713,0.17206610
+correlated-stress,correlated-stress-03,fold-2,"Cash",-0.00994987,0.00994987
+correlated-stress,correlated-stress-03,fold-2,"SPY, buy and hold",0.09571048,0.12212883
+correlated-stress,correlated-stress-03,fold-2,"Hive of seed 41",0.05548543,0.05761230
+correlated-stress,correlated-stress-03,fold-2,"Hive of seed 42",0.06377542,0.02996924
+correlated-stress,correlated-stress-03,fold-2,"Hive of seed 43",0.09159132,0.07249768
+correlated-stress,correlated-stress-03,fold-2,"Hive of seed 44",0.07319657,0.05842720
+correlated-stress,correlated-stress-03,fold-2,"Hive of seed 45",0.04097167,0.08277595
+correlated-stress,correlated-stress-03,fold-3,"The hive",0.07265860,0.04903995
+correlated-stress,correlated-stress-03,fold-3,"Equal weight, rebalanced daily",0.07304085,0.19282873
+correlated-stress,correlated-stress-03,fold-3,"Equal weight, never touched",0.07264007,0.19326285
+correlated-stress,correlated-stress-03,fold-3,"Inverse volatility",0.05044539,0.19333990
+correlated-stress,correlated-stress-03,fold-3,"Momentum, top quarter",0.01171317,0.18814974
+correlated-stress,correlated-stress-03,fold-3,"Cash",-0.00994987,0.00994987
+correlated-stress,correlated-stress-03,fold-3,"SPY, buy and hold",0.08531673,0.19056836
+correlated-stress,correlated-stress-03,fold-3,"Hive of seed 41",0.04748927,0.07474611
+correlated-stress,correlated-stress-03,fold-3,"Hive of seed 42",0.07870716,0.03584651
+correlated-stress,correlated-stress-03,fold-3,"Hive of seed 43",0.10456734,0.04140639
+correlated-stress,correlated-stress-03,fold-3,"Hive of seed 44",0.05318688,0.01583274
+correlated-stress,correlated-stress-03,fold-3,"Hive of seed 45",0.05868464,0.06514313
