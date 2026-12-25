@@ -1,0 +1,12 @@
+# Attempt 2. Attempt 1 rewarded raw growth, so it bought leverage: beta 1.54 and
+# a 62% drawdown. Judge brains only on growth beyond the basket, and fear
+# straying from it more.
+base = "configs/matrix_v11_hyper_alpha/g64_deep_macro_gru-seed-41.toml"
+learn_from = "2015-01-05"
+blind_from = ["2019-01-02", "2020-01-02", "2021-01-04", "2022-01-03", "2023-01-03"]
+blind_until = "2024-08-09"
+seeds = [1, 2, 3, 4]
+
+[evolution]
+envy = 1.0
+fear = 10.0

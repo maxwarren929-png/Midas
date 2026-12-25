@@ -1,0 +1,24 @@
+[package]
+name = "midas-forge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Exact-gradient evolutionary learner, honest evaluation, and visual replay for Midas"
+
+[dependencies]
+anyhow.workspace = true
+blake3.workspace = true
+chrono.workspace = true
+clap.workspace = true
+libm.workspace = true
+matrixmultiply.workspace = true
+midas-core = { path = "../midas-core" }
+rand.workspace = true
+rand_chacha.workspace = true
+rand_distr.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+
+[dev-dependencies]

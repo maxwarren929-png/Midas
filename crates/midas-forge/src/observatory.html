@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Midas observatory</title>
+<meta name="claude:search" content="A replayable record of one Midas Forge campaign, an artificial-life trading experiment. It shows the verdict, a wealth race against simple baskets, the tests the result had to pass, untrained brains as a luck check, daily holdings, and the family tree of evolved brains. A white, chart-first audit report with a night theme.">
+<meta name="viewport" content="width=device-width">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#101418);--band:light-dark(#f4f5f6,#171c21);--ink:light-dark(#101418,#eef1f3);--soft:light-dark(#59636c,#9ba6af);
+--line:light-dark(#e4e7e9,#2a3138);--axis:light-dark(#bcc3c8,#4a545d);--rest:light-dark(#a9b1b7,#5d6870);
+--slab:light-dark(#ffd84a,#ffd84a);--hive:light-dark(#257de0,#338ced);--basket:light-dark(#f47230,#e76624);--market:light-dark(#00b894,#00a888);
+--good:#0aac23;--bad:#dc3c3d;--cell:light-dark(#fff,#101418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+section>*{max-width:1240px;margin-inline:auto}
+section:nth-of-type(even){background:var(--band);--cell:var(--band)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;letter-spacing:-.02em;margin-block:0 14px;text-wrap:balance}
+h2{font-size:clamp(23px,2.6vw,31px);line-height:1.15;letter-spacing:-.01em;margin-block:0 8px;text-wrap:balance}
+p{overflow-wrap:anywhere;max-width:68ch;margin-block:0 18px}section>p{max-width:1240px;padding-inline-end:max(0px,min(100%,1240px) - 68ch)}section>p.wide{padding:0}
+.soft{color:var(--soft)}
+#first{padding-top:clamp(16px,2.4vw,30px)}
+svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+svg text{font:13px Manrope,"Avenir Next","Segoe UI",system-ui,sans-serif;fill:var(--soft);font-variant-numeric:tabular-nums}
+svg text.name{fill:var(--ink);font-weight:650}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-block:0 10px}
+.key{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.key i{width:18px;height:3px;border-radius:2px;background:var(--c)}.key i.dot{width:10px;height:10px;border-radius:50%}.key i.box{height:12px;width:12px;border-radius:3px}
+.key i.ring{width:10px;height:10px;border-radius:50%;background:none;border:2px solid var(--c)}
+button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
+button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--hive);outline-offset:3px}
+input[type=range]{flex:1 1 200px;height:44px;accent-color:var(--hive)}
+output{min-width:9.5em;font-variant-numeric:tabular-nums;font-weight:650}
+.facts{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px clamp(24px,4vw,64px);align-items:start;margin-top:clamp(20px,3vw,36px)}
+.figure b{display:inline-block;background:var(--slab);color:#101418;font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.035em;padding:.12em .2em .14em;border-radius:6px}
+.figure span{display:block;margin-top:10px;max-width:34ch}
+ol{list-style:none;margin:20px auto 0;padding:0;display:grid;gap:0}
+li{display:grid;grid-template-columns:104px minmax(0,1.5fr) minmax(0,1fr);gap:4px 20px;padding-block:14px;border-top:1px solid var(--line);align-items:baseline}
+li strong{font-size:18px;font-weight:650}
+.mark{display:inline-flex;gap:8px;align-items:center;font-weight:650}
+.mark svg{width:18px;height:18px;flex:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{text-align:right;padding:10px 0 10px 16px;border-top:1px solid var(--line);vertical-align:baseline}
+th{border:0;color:var(--soft);font-weight:500;font-size:14px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto}
+details{margin-top:18px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650}summary::before{content:"+";width:1.2em;font-weight:500}details[open]>summary::before{content:"–"}
+#tip{position:fixed;z-index:9;pointer-events:none;left:0;top:0;background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:0 0 0 1px var(--line),0 8px 28px #0003;padding:10px 12px;font-size:14px;line-height:1.45;max-width:290px;visibility:hidden}
+#tip div{display:flex;gap:8px;align-items:center}#tip div i{width:12px;height:3px;border-radius:2px;background:var(--c);flex:none}#tip b{min-width:3.6em;font-variant-numeric:tabular-nums}#tip span{color:var(--soft)}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}li{grid-template-columns:minmax(0,1fr)}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:3px 0;text-align:right}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--soft)}.stack td:first-child{font-weight:650}}
+</style>
+</head>
+<body>
+<section id="first">
+  <div class="bar" id="racekeys"></div>
+  <svg id="race" tabindex="0" role="img" aria-label="Wealth over the blind period. The same figures are in the standings table."></svg>
+  <div class="bar" style="margin-top:12px">
+    <button id="play" type="button">Replay</button>
+    <input id="day" type="range" min="0" value="0" aria-label="Day of the blind period">
+    <output id="today"></output>
+  </div>
+  <div class="facts">
+    <div><h1 id="headline"></h1><p id="story"></p><p class="soft" id="terms"></p></div>
+    <div class="figure"><b id="key"></b><span id="keynote"></span></div>
+  </div>
+</section>
+<section>
+  <h2>Five chances to be proved lucky</h2>
+  <p>A good backtest is easy to find by accident. The hive counts as skilled only if it passes every test here.</p>
+  <ol id="hurdles"></ol>
+</section>
+<section>
+  <h2 id="lucktitle"></h2>
+  <p id="lucktext"></p>
+  <div class="bar" id="luckkeys"></div>
+  <svg id="luck" role="img" aria-label="Distribution of yearly growth against the basket for brains that never learned, with each trained seed marked."></svg>
+</section>
+<section>
+  <h2>What the hive held</h2>
+  <p>Each row is one holding, with the largest average positions first. Stronger blue means a larger share of the portfolio. The slider at the top moves the line here too.</p>
+  <div class="bar" id="heldkeys"></div>
+  <svg id="held" role="img" aria-label="Portfolio weights through time. Average weights are listed below."></svg>
+  <details><summary>Average weights as a table</summary><table id="heldtable"></table></details>
+</section>
+<section>
+  <h2>How the brains evolved</h2>
+  <p id="treetext"></p>
+  <div class="bar" id="treekeys"></div>
+  <svg id="tree" role="img" aria-label="Family tree of evolved brains by generation and proving fitness."></svg>
+  <details><summary>Final hive and its genes as a table</summary><div class="scroll"><table id="genes"></table></div></details>
+</section>
+<section>
+  <h2>Full standings</h2>
+  <p>Everyone starts with the same cash and pays the same costs in the canonical Midas engine. Excess is yearly log growth beyond the basket.</p>
+  <table class="stack" id="table"></table>
+  <p class="soft wide" id="notes" style="margin-top:24px"></p>
+</section>
+<div id="tip" role="status"></div>
+<script id="data" type="application/json">/*DISPATCH*/null</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const put=(parent,tag,attributes={},text)=>{const e=document.createElementNS(NS,tag);for(const k in attributes)e.setAttribute(k,attributes[k]);if(text!=null)e.textContent=text;parent.append(e);return e};
+const el=(parent,tag,text,name)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(name)e.className=name;parent.append(e);return e};
+const signed=(x,d=1)=>(x<0?'−':'+')+Math.abs(100*x).toFixed(d)+'%',plain=(x,d=1)=>(x<0?'−':'')+Math.abs(100*x).toFixed(d)+'%';
+const nice=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const last=D.dates.length-1,count=D.standings.length;
+const BASKET='Equal weight, rebalanced daily',hive=D.careers[0],basket=D.careers.find(c=>c.name===BASKET);
+const market=D.careers.slice(0,count).find(c=>/buy and hold|held$/i.test(c.name)&&c!==basket);
+const leads=[[hive,'--hive'],[basket,'--basket'],[market,'--market']].filter(x=>x[0]);
+const others=D.careers.slice(0,count).filter(c=>!leads.some(l=>l[0]===c));
+const judged=D.standings[0],proof=judged.evidence;
+let now=last;
+
+const tip=$('tip');
+const show=(event,title,rows)=>{tip.replaceChildren();el(tip,'span',title);for(const [value,name,color] of rows){const r=el(tip,'div');if(color){const i=el(r,'i');i.style.setProperty('--c',`var(${color})`)}el(r,'b',value);el(r,'span',name)}
+  const w=tip.offsetWidth,h=tip.offsetHeight,x=event.clientX,y=event.clientY;
+  tip.style.transform=`translate(${clamp(x+w+24>innerWidth?x-w-16:x+16,8,Math.max(8,innerWidth-w-8))}px,${clamp(y-h/2,8,Math.max(8,innerHeight-h-8))}px)`;tip.style.visibility='visible'};
+const hide=()=>tip.style.visibility='hidden';
+const key=(box,color,text,shape='')=>{const k=el(box,'span',null,'key'),i=el(k,'i',null,shape);i.style.setProperty('--c',color.startsWith('--')?`var(${color})`:color);k.append(text)};
+
+/* Words */
+$('headline').textContent={Skill:'The hive beat the basket on every test',Unproven:'Ahead of the basket, but luck is not ruled out',NoEdge:'A basket with no brain did as well or better'}[D.verdict];
+const basketStanding=D.standings.find(s=>s.name===BASKET);
+$('story').textContent=`From ${nice(D.dates[0])} to ${nice(D.dates[last])}, on days it had never seen, the hive returned ${signed(judged.performance.total_return)}. Holding every asset equally returned ${signed(basketStanding.performance.total_return)}.`;
+$('terms').textContent=`The hive is ${D.config.seeds.length*D.config.evolution.hive} evolved brains averaging their votes. ${D.brains_judged.toLocaleString('en')} trained brains were judged across ${D.config.seeds.length} independent seeds. Learning always stopped before each blind stretch began.`;
+$('key').textContent=signed(proof.excess);
+$('keynote').textContent=`yearly growth against the basket, after costs. The 95% range is ${signed(proof.interval[0])} to ${signed(proof.interval[1])}.`;
+for(const h of D.hurdles){const row=el($('hurdles'),'li'),mark=el(row,'span',null,'mark'),s=put(mark,'svg',{viewBox:'0 0 18 18','aria-hidden':'true'});
+  put(s,'circle',{cx:9,cy:9,r:9,fill:h.cleared?'var(--good)':'var(--bad)'});put(s,'path',{d:h.cleared?'M5 9.4l2.7 2.7L13 6.6':'M6 6l6 6M12 6l-6 6',stroke:'#fff','stroke-width':2,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
+  mark.append(h.cleared?'Passed':'Failed');el(row,'span',h.question);el(row,'strong',h.answer)}
+
+/* Race */
+for(const [c,color] of leads)key($('racekeys'),color,c.name);
+key($('racekeys'),'--rest','Other yardsticks');
+$('day').max=last;$('day').value=last;
+let moveRace=()=>{},moveHeld=()=>{};
+const race=()=>{const s=$('race'),W=s.clientWidth,H=clamp(W*.42,260,460),R=W<560?52:64,L=44,T=14,B=26;s.replaceChildren();s.setAttribute('height',H);
+  const all=[...leads.map(l=>l[0]),...others].flatMap(c=>c.wealth),lo=Math.log(Math.max(.05,Math.min(...all))),hi=Math.log(Math.max(...all));
+  const x=i=>L+(W-L-R)*i/last,y=v=>T+(H-T-B)*(1-(Math.log(Math.max(v,.05))-lo)/(hi-lo||1));
+  const fits=list=>list.filter(t=>Math.log(t)>=lo-.02&&Math.log(t)<=hi+.02),dense=fits([.4,.5,.6,.8,1,1.2,1.5,2,3,4,5,6]);const ticks=dense.length<8&&hi<Math.log(7)?dense:fits([.06,.12,.25,.5,1,2,4,8,16,32,64]);
+  for(const t of ticks){put(s,'line',{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:t===1?'var(--axis)':'var(--line)'});put(s,'text',{x:L-8,y:y(t)+4,'text-anchor':'end'},t+'×')}
+  let shown=-1e9;D.dates.forEach((d,i)=>{if(i&&d.slice(0,4)!==D.dates[i-1].slice(0,4)&&x(i)-shown>48&&x(i)<W-R-20){shown=x(i);put(s,'text',{x:x(i),y:H-6,'text-anchor':'middle'},d.slice(0,4))}});
+  const path=(c,n)=>{let p='';const step=Math.max(1,Math.floor(last/W/1.5));for(let i=0;i<=n;i+=step)p+=(p?'L':'M')+x(i).toFixed(1)+' '+y(c.wealth[i]).toFixed(1);return p+(n?'L'+x(n).toFixed(1)+' '+y(c.wealth[n]).toFixed(1):'')};
+  const lines=[...others.map(c=>[c,'--rest',1.25]),...leads.slice().reverse().map(([c,k])=>[c,k,2])].map(([c,k,w])=>[c,put(s,'path',{fill:'none',stroke:`var(${k})`,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'}),k]);
+  const hair=put(s,'line',{y1:T,y2:H-B,stroke:'var(--axis)'}),ends=leads.map(([c,k])=>[c,put(s,'circle',{r:5,fill:`var(${k})`,stroke:'var(--bg)','stroke-width':2}),put(s,'text',{class:'name'})]);
+  moveRace=()=>{for(const [c,p] of lines)p.setAttribute('d',path(c,now));hair.setAttribute('x1',x(now));hair.setAttribute('x2',x(now));hair.style.opacity=now===last?0:1;
+    const spots=ends.map(([c])=>y(c.wealth[now])),order=spots.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),place=[];let below=-1e9;for(const [v,i] of order){place[i]=below=Math.max(v,below+16)}
+    ends.forEach(([c,dot,label],i)=>{dot.setAttribute('cx',x(now));dot.setAttribute('cy',spots[i]);label.setAttribute('x',x(now)+10);label.setAttribute('y',place[i]+4);label.textContent=c.wealth[now].toFixed(2)+'×'})};
+  s.onpointermove=e=>{const i=clamp(Math.round((e.clientX-s.getBoundingClientRect().left-L)/(W-L-R)*last),0,last);
+    show(e,nice(D.dates[i]),[...leads,...others.map(c=>[c,'--rest'])].map(([c,k])=>[c.wealth[i].toFixed(2)+'×',c.name,k]))};s.onpointerleave=hide;moveRace()};
+const go=i=>{now=clamp(i,0,last);$('day').value=now;$('today').textContent=nice(D.dates[now]);moveRace();moveHeld()};
+let playing=0;const stop=()=>{cancelAnimationFrame(playing);playing=0;$('play').textContent='Replay'};
+$('play').onclick=()=>{if(playing)return stop();const from=now===last?0:now,start=performance.now(),span=14000;$('play').textContent='Pause';
+  const tick=t=>{const i=from+Math.floor((t-start)/span*last);go(i);if(i<last)playing=requestAnimationFrame(tick);else stop()};playing=requestAnimationFrame(tick)};
+$('day').oninput=e=>{stop();go(+e.target.value)};
+$('race').onkeydown=e=>{const d={ArrowLeft:-5,ArrowRight:5}[e.key];if(d){e.preventDefault();stop();go(now+d)}};
+
+/* Luck */
+const nulls=D.untrained_excess.slice().sort((a,b)=>a-b),beaten=nulls.filter(v=>v<proof.excess).length/nulls.length;
+$('lucktitle').textContent=`The hive did better than ${Math.floor(1000*beaten)/10}% of brains that never learned`;
+$('lucktext').textContent=`${nulls.length} brains with random wiring traded the same blind days. Their spread shows how far luck alone can carry a portfolio away from the basket.`;
+key($('luckkeys'),'--rest','Untrained brains','box');key($('luckkeys'),'--hive','The hive','');key($('luckkeys'),'--hive','Each seed alone','dot');
+const luck=()=>{const s=$('luck'),W=s.clientWidth,H=clamp(W*.3,220,320),L=16,R=16,T=34,B=44;s.replaceChildren();s.setAttribute('height',H);
+  const marks=[...D.seed_excess,proof.excess,0],q=p=>nulls[Math.floor(p*(nulls.length-1))];
+  let lo=Math.min(q(.005),...marks),hi=Math.max(q(.995),...marks);const pad=(hi-lo)*.05;lo-=pad;hi+=pad;
+  const x=v=>L+(W-L-R)*(clamp(v,lo,hi)-lo)/(hi-lo),bins=Math.round(clamp(W/22,16,48)),n=Array(bins).fill(0);
+  for(const v of nulls)n[clamp(Math.floor((v-lo)/(hi-lo)*bins),0,bins-1)]++;const top=Math.max(...n),base=H-B,w=(W-L-R)/bins;
+  n.forEach((c,i)=>{if(!c)return;const h=Math.max(3,(base-T)*c/top),r=Math.min(4,h,w/2-1),a=L+i*w+1,b=a+Math.min(w-2,24),t=base-h;
+    const bar=put(s,'path',{d:`M${a} ${base}V${t+r}Q${a} ${t} ${a+r} ${t}H${b-r}Q${b} ${t} ${b} ${t+r}V${base}Z`,fill:'var(--rest)'});
+    const from=lo+(hi-lo)*i/bins;bar.onpointermove=e=>show(e,`${signed(from)} to ${signed(from+(hi-lo)/bins)} a year`,[[String(c),c===1?'untrained brain':'untrained brains']]);bar.onpointerleave=hide});
+  put(s,'line',{x1:L,x2:W-R,y1:base,y2:base,stroke:'var(--axis)'});
+  const raw=(hi-lo)/Math.max(4.5,W/130),mag=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(m=>m*mag).find(v=>v>=raw);
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)put(s,'text',{x:x(v),y:H-20,'text-anchor':'middle'},Math.abs(v)<1e-9?'0%':signed(v,step<.01?1:0));
+  put(s,'line',{x1:x(0),x2:x(0),y1:T,y2:base,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':'6 4'});
+  const hx=x(proof.excess);put(s,'line',{x1:hx,x2:hx,y1:T-6,y2:base,stroke:'var(--hive)','stroke-width':3,'stroke-linecap':'round'});
+  const right=hx>=x(0);put(s,'text',{class:'name',x:hx+(right?6:-6),y:T-12,'text-anchor':right?(hx>W-130?'end':'start'):(hx<130?'start':'end')},`The hive ${signed(proof.excess)}`);
+  if(Math.abs(hx-x(0))>60){const flip=right?x(0)>140:x(0)>W-140;put(s,'text',{x:x(0)+(flip?-6:6),y:T-12,'text-anchor':flip?'end':'start'},'Same as the basket')};
+  D.seed_excess.forEach((v,i)=>{const c=put(s,'circle',{cx:x(v),cy:base,r:5,fill:'var(--hive)',stroke:'var(--cell)','stroke-width':2}),hit=put(s,'circle',{cx:x(v),cy:base,r:13,fill:'transparent'});hit.onpointermove=e=>show(e,`Hive of seed ${D.config.seeds[i]}`,[[signed(v),'a year against the basket','--hive']]);hit.onpointerleave=hide})};
+
+/* Holdings */
+const names=['Cash',...D.assets],mean=names.map((_,a)=>D.hive_weights.reduce((t,d)=>t+d[a],0)/D.hive_weights.length);
+const rank=names.map((_,i)=>i).sort((a,b)=>mean[b]-mean[a]),peak=Math.max(...D.hive_weights.flatMap(d=>d));
+const shade=v=>`color-mix(in oklab,var(--hive) ${Math.round(100*Math.min(1,Math.sqrt(v/peak)))}%,var(--cell))`;
+{const k=$('heldkeys');key(k,shade(0.02*peak),'Almost nothing','box');key(k,shade(peak/4),plain(peak/4,0),'box');key(k,shade(peak),plain(peak,0)+' of the portfolio','box');
+ const t=$('heldtable'),h=el(el(t,'thead'),'tr');el(h,'th','Holding');el(h,'th','Average share');const b=el(t,'tbody');for(const a of rank){const r=el(b,'tr');el(r,'td',names[a]);el(r,'td',plain(mean[a]))}}
+const held=()=>{const s=$('held'),W=s.clientWidth,L=52,R=8,row=W<560?17:20,H=rank.length*row+26,days=D.hive_weights.length,cols=Math.min(days,Math.floor((W-L-R)/5)),w=(W-L-R)/cols;s.replaceChildren();s.setAttribute('height',H);
+  const cell=(a,c)=>{const from=Math.floor(c*days/cols),to=Math.max(from+1,Math.floor((c+1)*days/cols));let t=0;for(let i=from;i<to;i++)t+=D.hive_weights[i][a];return[t/(to-from),from]};
+  rank.forEach((a,r)=>{put(s,'text',{x:L-8,y:r*row+row*.5+4,'text-anchor':'end'},names[a]);for(let c=0;c<cols;c++){const v=cell(a,c)[0];if(v>.0005)put(s,'rect',{x:L+c*w,y:r*row+1,width:w+.3,height:row-2,style:`fill:${shade(v)}`})}});
+  let shown=-1e9;D.dates.forEach((d,i)=>{const p=L+(W-L-R)*i/days;if(i&&d.slice(0,4)!==D.dates[i-1].slice(0,4)&&p-shown>48&&p<W-30){shown=p;put(s,'text',{x:p,y:H-4,'text-anchor':'middle'},d.slice(0,4))}});
+  const hair=put(s,'line',{y1:0,y2:H-24,stroke:'var(--ink)','stroke-width':1.5});moveHeld=()=>{const p=L+(W-L-R)*Math.min(now,days)/days;hair.setAttribute('x1',p);hair.setAttribute('x2',p);hair.style.opacity=now===last?0:1};moveHeld();
+  s.onpointermove=e=>{const b=s.getBoundingClientRect(),c=clamp(Math.floor((e.clientX-b.left-L)/w),0,cols-1),i=cell(0,c)[1],day=D.hive_weights[i],topped=names.map((_,a)=>a).sort((p,q)=>day[q]-day[p]).slice(0,6);show(e,nice(D.dates[i]),topped.map(a=>[plain(day[a]),names[a],'--hive']))};s.onpointerleave=hide};
+
+/* Family tree */
+const F=D.fossils,gens=Math.max(...F.map(f=>f.generation)),finals=F.filter(f=>f.generation===gens&&f.hive),born=new Map();
+for(const f of F)if(!born.has(f.id))born.set(f.id,f);
+const kin=new Set(),walk=id=>{if(kin.has(id))return;kin.add(id);(born.get(id)?.parents||[]).forEach(walk)};finals.forEach(f=>walk(f.id));
+const founders=new Set(finals.map(f=>f.lineage));
+$('treetext').textContent=`This is the last training run of seed ${D.config.seeds[0]}. Each column is a generation. Height is fitness on proving days that gradients never touched. ${born.size} brains lived, and the ${finals.length} in the final hive descend from ${founders.size===1?'one founding line':founders.size+' founding lines'}.`;
+key($('treekeys'),'--hive','Final hive and its ancestors','dot');key($('treekeys'),'--rest','Side branches','dot');key($('treekeys'),'--rest','Died that generation','ring');
+const tree=()=>{const s=$('tree'),W=s.clientWidth,H=clamp(W*.46,300,520),L=46,R=16,T=12,B=30;s.replaceChildren();s.setAttribute('height',H);
+  const fit=F.map(f=>f.fitness).filter(Number.isFinite).sort((a,b)=>a-b),lo=fit[Math.floor(.04*fit.length)],hi=fit[fit.length-1],x=g=>L+14+(W-L-R-28)*(gens?g/gens:.5),y=v=>T+(H-T-B)*(1-(clamp(v,lo,hi)-lo)/(hi-lo||1));
+  const raw=(hi-lo)/5,mag=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(m=>m*mag).find(v=>v>=raw);
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){put(s,'line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'});put(s,'text',{x:L-8,y:y(v)+4,'text-anchor':'end'},(v<-1e-9?'−':'')+Math.abs(v).toFixed(step<.1?2:1))}
+  for(let g=0;g<=gens;g++)put(s,'text',{x:x(g),y:H-6,'text-anchor':'middle'},W<560?g+1:'Gen '+(g+1));
+  const at=new Map(F.map(f=>[f.generation+':'+f.id,f])),links=[];
+  for(const f of F){const same=at.get(f.generation-1+':'+f.id);if(same)links.push([same,f,kin.has(f.id)]);else for(const p of f.parents){const q=at.get(f.generation-1+':'+p);if(q)links.push([q,f,kin.has(f.id)&&kin.has(p)])}}
+  links.sort((a,b)=>a[2]-b[2]);
+  for(const [p,f,main] of links){const a=x(p.generation),b=x(f.generation),m=(a+b)/2;put(s,'path',{d:`M${a} ${y(p.fitness)}C${m} ${y(p.fitness)} ${m} ${y(f.fitness)} ${b} ${y(f.fitness)}`,fill:'none',stroke:main?'var(--hive)':'var(--rest)','stroke-width':main?1.5:1,opacity:main?.6:.3})}
+  const spots=F.slice().sort((a,b)=>kin.has(a.id)-kin.has(b.id));
+  for(const f of spots){const c=kin.has(f.id)?'var(--hive)':'var(--rest)';put(s,'circle',{cx:x(f.generation),cy:y(f.fitness),r:f.died?4:5,fill:f.died?'var(--cell)':c,stroke:f.died?c:'var(--cell)','stroke-width':2})}
+  s.onpointermove=e=>{const b=s.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;let best=null,d=900;for(const f of F){const q=(x(f.generation)-px)**2+(y(f.fitness)-py)**2;if(q<d){d=q;best=f}}if(!best)return hide();const f=best,g=f.genes;
+    show(e,`Brain ${f.id}, generation ${f.generation+1}${f.died?', died':f.hive&&f.generation===gens?', in the hive':''}`,[[f.fitness.toFixed(2),'proving fitness'],[plain(f.pace,0),'of the gap traded daily'],[g.fear.toFixed(1),'fear of variance'],[g.envy.toFixed(2),'envy of the basket'],[g.curiosity.toExponential(1),'learning step'],[f.parents.length?f.parents.join(' + '):'none',f.parents.length===1?'parent':'parents']])};s.onpointerleave=hide};
+{const t=$('genes'),h=el(el(t,'thead'),'tr'),cols=['curiosity','fear','envy','conviction','forgetting','blindness','humility'];for(const c of ['Brain','Line','Fitness','Pace',...cols.map(c=>c[0].toUpperCase()+c.slice(1))])el(h,'th',c);
+ const b=el(t,'tbody');for(const f of finals.slice().sort((a,b)=>b.fitness-a.fitness)){const r=el(b,'tr');for(const v of [f.id,f.lineage,f.fitness.toFixed(3),f.pace.toFixed(2),...cols.map(c=>+f.genes[c].toPrecision(2))])el(r,'td',v)}}
+
+/* Standings */
+{const t=$('table'),cols=['Contender','Return','A year','Sharpe','Deepest loss','Turnover a year','Excess a year','Beta'],h=el(el(t,'thead'),'tr');cols.forEach(c=>el(h,'th',c));const b=el(t,'tbody');
+ for(const s of D.standings.slice().sort((p,q)=>q.performance.total_return-p.performance.total_return)){const p=s.performance,e=s.evidence,r=el(b,'tr');if(s===judged)r.style.fontWeight=700;
+  [s.name,signed(p.total_return),signed(p.annual_return),p.volatility<.005?'n/a':p.sharpe.toFixed(2).replace('-','−'),plain(p.maximum_drawdown),s.annual_turnover.toFixed(1)+'×',e?signed(e.excess):'yardstick',e?e.beta.toFixed(2).replace('-','−'):'1.00'].forEach((v,i)=>{el(r,'td',v).dataset.l=cols[i]})}
+ const bad=D.fabricated.map(f=>`${f.asset} has ${f.bars.toLocaleString('en')} filled-in bars from ${nice(f.first)} to ${nice(f.last)}, which the forge refuses to learn from or hold.`);
+ $('notes').textContent=[...bad,`Results are simulated on historical daily bars with the costs in ${D.config.base}. They are not a forecast or advice.`].join(' ')}
+
+const draw=()=>{race();luck();held();tree()};let width=0;
+const watch=new ResizeObserver(()=>{if(innerWidth!==width){width=innerWidth;draw()}});watch.observe(document.body);go(last);
+}
+</script>
+</body>
+</html>

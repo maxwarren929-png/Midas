@@ -1,0 +1,13 @@
+# Attempt 3. Attempt 2 with half the lessons and a third more proving days, in case
+# the brains memorise their schooling.
+base = "configs/matrix_v11_hyper_alpha/g64_deep_macro_gru-seed-41.toml"
+learn_from = "2015-01-05"
+blind_from = ["2019-01-02", "2020-01-02", "2021-01-04", "2022-01-03", "2023-01-03"]
+blind_until = "2024-08-09"
+seeds = [1, 2, 3, 4]
+
+[evolution]
+envy = 1.0
+fear = 10.0
+lessons = 20
+proving_days = 504
