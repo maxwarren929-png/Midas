@@ -1,0 +1,21 @@
+# The one look at 2024-08-12 to 2026-08-14.
+#
+# Chosen by a rule fixed before the last two development attempts finished: take
+# the attempt with the highest development excess, whatever its sign. That was
+# attempt 3 (-7.3%, -3.0%, and +3.4% a year for attempts 1, 2, and 3). This file
+# was committed before it was run.
+#
+# Sixty-six shipped configurations were scored on this window before the forge
+# existed, so the result is charged for sixty-six earlier attempts.
+base = "configs/matrix_v11_hyper_alpha/g64_deep_macro_gru-seed-41.toml"
+learn_from = "2015-01-05"
+blind_from = ["2024-08-12", "2025-08-12"]
+blind_until = "2026-08-14"
+seeds = [1, 2, 3, 4]
+prior_attempts = 66
+
+[evolution]
+envy = 1.0
+fear = 10.0
+lessons = 20
+proving_days = 504
