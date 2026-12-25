@@ -49,6 +49,9 @@ enum Command {
         base: PathBuf,
         #[arg(long)]
         out: Option<PathBuf>,
+        /// Hold the basket to the extent that a hive's record could be luck.
+        #[arg(long)]
+        doubt: bool,
     },
     /// Run the forge over every market and validation fold of a Prompt 9 suite.
     Suite {
@@ -61,6 +64,9 @@ enum Command {
         seeds: Vec<u64>,
         #[arg(long)]
         out: PathBuf,
+        /// Hold the basket to the extent that a hive's record could be luck.
+        #[arg(long)]
+        doubt: bool,
     },
     /// List bars in a dataset that were filled in rather than traded.
     Audit {
@@ -79,13 +85,19 @@ enum Command {
 fn main() -> Result<()> {
     match Cli::parse().command {
         Command::Run { campaign, out } => run(&campaign, &out),
-        Command::Controls { markets, base, out } => controls(markets, &base, out.as_deref()),
+        Command::Controls {
+            markets,
+            base,
+            out,
+            doubt,
+        } => controls(markets, &base, out.as_deref(), doubt),
         Command::Suite {
             base,
             manifests,
             seeds,
             out,
-        } => suite(&base, &manifests, &seeds, &out),
+            doubt,
+        } => suite(&base, &manifests, &seeds, &out, doubt),
         Command::Audit { base } => audit(&base),
         Command::Observatory { dispatch, out } => {
             let dispatch: Dispatch = serde_json::from_str(&fs::read_to_string(&dispatch)?)
@@ -159,7 +171,7 @@ fn print_dispatch(dispatch: &Dispatch) {
     println!("\n{}", dispatch.verdict.headline());
 }
 
-fn controls(markets: u64, base: &Path, out: Option<&Path>) -> Result<()> {
+fn controls(markets: u64, base: &Path, out: Option<&Path>, doubt: bool) -> Result<()> {
     let base_config = Config::load(base)?;
     let mut lines =
         vec!["market,seed,verdict,excess,p_value,deflated,ahead_of_untrained".to_owned()];
@@ -183,6 +195,7 @@ fn controls(markets: u64, base: &Path, out: Option<&Path>) -> Result<()> {
                 warmup: 63,
                 untrained: 200,
                 prior_attempts: 0,
+                doubt,
                 evolution: EvolutionConfig {
                     population: 16,
                     generations: 5,
@@ -245,7 +258,7 @@ fn manifest(path: &Path) -> Result<Vec<BTreeMap<String, String>>> {
 
 /// Validation folds only. The suite's test folds and holdout markets are
 /// reserved for its own confirmatory protocol.
-fn suite(base: &Path, manifests: &Path, seeds: &[u64], out: &Path) -> Result<()> {
+fn suite(base: &Path, manifests: &Path, seeds: &[u64], out: &Path, doubt: bool) -> Result<()> {
     let base_config = Config::load(base)?;
     let markets = manifest(&manifests.join("markets.csv"))?;
     let folds = manifest(&manifests.join("folds.csv"))?;
@@ -272,6 +285,7 @@ fn suite(base: &Path, manifests: &Path, seeds: &[u64], out: &Path) -> Result<()>
                 warmup: 63,
                 untrained: 100,
                 prior_attempts: 0,
+                doubt,
                 evolution: EvolutionConfig {
                     // The first fold is too short for the default; match the
                     // length of the folds being predicted.
@@ -297,12 +311,17 @@ fn suite(base: &Path, manifests: &Path, seeds: &[u64], out: &Path) -> Result<()>
                     result.maximum_drawdown
                 ));
             }
+            let basket = dispatch
+                .standings
+                .iter()
+                .find(|standing| standing.evidence.is_none())
+                .context("the basket did not compete")?;
             println!(
                 "{:<22} {}  hive {:+7.2}%  basket {:+7.2}%  {:?}",
                 market["market_id"],
                 fold["fold"],
                 100.0 * dispatch.standings[0].performance.total_return,
-                100.0 * dispatch.standings[1].performance.total_return,
+                100.0 * basket.performance.total_return,
                 dispatch.verdict
             );
         }

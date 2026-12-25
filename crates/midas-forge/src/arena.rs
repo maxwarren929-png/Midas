@@ -292,6 +292,47 @@ pub fn pool_orders(hives: &[Vec<Option<Order>>]) -> Vec<Option<Order>> {
         .collect()
 }
 
+/// Split the money: `conviction` follows one plan and the rest the other.
+pub fn blend(
+    bold: &[Option<Order>],
+    safe: &[Option<Order>],
+    conviction: f64,
+) -> Vec<Option<Order>> {
+    let share = |order: &Option<Order>, part: f64| {
+        order.as_ref().map(|order| Order {
+            target: order.target.clone(),
+            pace: 2.0 * part * order.pace,
+        })
+    };
+    if conviction <= 0.0 {
+        return safe.to_vec();
+    }
+    pool_orders(&[
+        bold.iter().map(|o| share(o, conviction)).collect(),
+        safe.iter().map(|o| share(o, 1.0 - conviction)).collect(),
+    ])
+}
+
+/// Hold every live asset equally, rebalanced daily.
+pub fn basket_orders(world: &World<'_>, span: Range<usize>) -> Vec<Option<Order>> {
+    let width = world.panel.width();
+    span.map(|t| {
+        let live = world.panel.live_row(t);
+        let count = live.iter().filter(|live| **live).count();
+        let mut target = vec![0.0; width + 1];
+        for (weight, live) in target[1..].iter_mut().zip(live) {
+            if *live {
+                *weight = 1.0 / count as f64;
+            }
+        }
+        if count == 0 {
+            target[0] = 1.0;
+        }
+        Some(Order { target, pace: 1.0 })
+    })
+    .collect()
+}
+
 pub const BASKET: &str = "Equal weight, rebalanced daily";
 
 /// Simple strategies that any claim of skill has to beat.
@@ -332,7 +373,7 @@ pub fn yardsticks(world: &World<'_>, benchmark: &str, span: Range<usize>) -> Vec
             .collect::<Vec<_>>()
     };
     let mut roster = vec![
-        Contender::new(BASKET, daily(1.0, &|t| even(&live(t)))),
+        Contender::new(BASKET, basket_orders(world, span.clone())),
         Contender::new("Equal weight, never touched", hold(even(&live(span.start)))),
         Contender::new(
             "Inverse volatility",

@@ -1,0 +1,2 @@
+condition,kind,template
+combined-ppo,neural,configs/prompt9/conditions/combined-ppo.toml

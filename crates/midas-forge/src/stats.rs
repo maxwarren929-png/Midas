@@ -82,6 +82,15 @@ pub fn evidence(growth: &[f64], yardstick: &[f64], trials: usize, seed: u64) -> 
     }
 }
 
+/// How far to trust a hive whose daily lead over the basket was `lead`.
+///
+/// Positive-part James-Stein shrinkage. A lead no larger than its own standard
+/// error earns nothing. There is no constant to tune.
+pub fn conviction(lead: &[f64]) -> f64 {
+    let t = ratio(lead) * (lead.len() as f64).sqrt();
+    if t <= 1.0 { 0.0 } else { 1.0 - 1.0 / (t * t) }
+}
+
 /// Politis-Romano stationary bootstrap of the mean.
 fn bootstrap_means(values: &[f64], draws: usize, block: f64, seed: u64) -> Vec<f64> {
     let mut rng = stream(seed, 4_000_000, 0);
@@ -227,6 +236,15 @@ mod tests {
                 mean + 0.01 * z
             })
             .collect()
+    }
+
+    #[test]
+    fn conviction_grows_only_with_evidence() {
+        let lead = |mean: f64| conviction(&[mean - 0.01, mean + 0.01].repeat(50));
+        assert_eq!(lead(-0.01), 0.0);
+        assert_eq!(lead(0.0005), 0.0);
+        assert!((lead(0.002) - 0.75).abs() < 1e-9);
+        assert!(lead(0.005) > 0.95);
     }
 
     #[test]

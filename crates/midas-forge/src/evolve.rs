@@ -111,6 +111,9 @@ pub struct Fossil {
 
 pub struct Outcome {
     pub hive: Vec<Brain>,
+    /// Daily growth of the hive above the basket on the proving days, before
+    /// graduation let it learn from them.
+    pub lead: Vec<f64>,
     pub fossils: Vec<Fossil>,
     pub brains_judged: usize,
 }
@@ -269,6 +272,7 @@ pub fn evolve(
     }
     let brains_judged = nursery.next_id as usize;
     let mut hive = choose_hive(population, config.hive);
+    let lead = daily_lead(world, &hive, proving, &basket);
     for fossil in fossils
         .iter_mut()
         .filter(|fossil| fossil.generation + 1 == config.generations)
@@ -289,9 +293,25 @@ pub fn evolve(
     });
     Ok(Outcome {
         hive,
+        lead,
         fossils,
         brains_judged,
     })
+}
+
+/// Average daily growth of `brains` above the basket.
+fn daily_lead(world: &World<'_>, brains: &[Brain], span: Range<usize>, basket: &[f64]) -> Vec<f64> {
+    let lives = brains
+        .par_iter()
+        .map(|brain| learn::act(world, &brain.parameters, span.clone()))
+        .collect::<Vec<_>>();
+    basket
+        .iter()
+        .enumerate()
+        .map(|(day, basket)| {
+            lives.iter().map(|life| life[day]).sum::<f64>() / lives.len() as f64 - basket
+        })
+        .collect()
 }
 
 /// The fittest brains, with no lineage holding more than half of the seats

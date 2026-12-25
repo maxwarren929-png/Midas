@@ -21,6 +21,7 @@ use std::{
 };
 
 pub const HIVE: &str = "The hive";
+pub const RECKLESS: &str = "The hive, without doubt";
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -43,6 +44,10 @@ pub struct CampaignConfig {
     /// Earlier attempts on the same blind data, charged against the result.
     #[serde(default)]
     pub prior_attempts: usize,
+    /// Hold the basket to the extent that a hive's lead over it on its proving
+    /// days could be luck.
+    #[serde(default)]
+    pub doubt: bool,
     #[serde(default)]
     pub evolution: EvolutionConfig,
 }
@@ -120,6 +125,10 @@ pub struct Dispatch {
     /// Fossils of the first seed's final segment.
     pub fossils: Vec<Fossil>,
     pub brains_judged: usize,
+    /// How far each hive was trusted over the basket, by segment and then seed.
+    /// Empty when the campaign ran without doubt.
+    #[serde(default)]
+    pub convictions: Vec<f64>,
     pub segments: Vec<NaiveDate>,
     pub config: CampaignConfig,
 }
@@ -169,7 +178,8 @@ pub fn run(
     let learn_from = panel.row_at(campaign.learn_from).max(campaign.warmup);
 
     let mut seed_orders = vec![Vec::<Option<Order>>::new(); campaign.seeds.len()];
-    let (mut fossils, mut brains_judged) = (Vec::new(), 0);
+    let mut reckless_orders = seed_orders.clone();
+    let (mut fossils, mut brains_judged, mut convictions) = (Vec::new(), 0, Vec::new());
     for segment in &segments {
         for (index, seed) in campaign.seeds.iter().enumerate() {
             // The last row's outcome is the first blind close, so drop it.
@@ -182,7 +192,17 @@ pub fn run(
                 "seed {seed}, blind from {}: {} brains judged, best proving fitness {best:+.3}",
                 panel.dates[segment.start], outcome.brains_judged
             ));
-            seed_orders[index].extend(arena::hive_orders(&world, &outcome.hive, segment.clone()));
+            let orders = arena::hive_orders(&world, &outcome.hive, segment.clone());
+            if campaign.doubt {
+                let conviction = stats::conviction(&outcome.lead);
+                say(&format!("  conviction {:.0}%", 100.0 * conviction));
+                convictions.push(conviction);
+                let basket = arena::basket_orders(&world, segment.clone());
+                seed_orders[index].extend(arena::blend(&orders, &basket, conviction));
+                reckless_orders[index].extend(orders);
+            } else {
+                seed_orders[index].extend(orders);
+            }
             brains_judged += outcome.brains_judged;
             if index == 0 {
                 fossils = outcome.fossils;
@@ -191,6 +211,12 @@ pub fn run(
     }
 
     let mut roster = vec![Contender::new(HIVE, arena::pool_orders(&seed_orders))];
+    if campaign.doubt {
+        roster.push(Contender::new(
+            RECKLESS,
+            arena::pool_orders(&reckless_orders),
+        ));
+    }
     roster.extend(arena::yardsticks(
         &world,
         &config.market.benchmark_asset,
@@ -228,6 +254,7 @@ pub fn run(
             untrained_excess,
             fossils,
             brains_judged,
+            convictions,
         },
     )
 }
@@ -268,6 +295,7 @@ struct Season {
     untrained_excess: Vec<f64>,
     fossils: Vec<Fossil>,
     brains_judged: usize,
+    convictions: Vec<f64>,
 }
 
 fn judge(
@@ -285,6 +313,7 @@ fn judge(
         untrained_excess,
         fossils,
         brains_judged,
+        convictions,
     } = season;
     let basket = careers
         .iter()
@@ -361,6 +390,7 @@ fn judge(
             .collect(),
         fossils,
         brains_judged,
+        convictions,
         segments,
         config: campaign.clone(),
     })
@@ -440,6 +470,7 @@ mod tests {
             warmup: 30,
             untrained: 10,
             prior_attempts: 0,
+            doubt: true,
             evolution: EvolutionConfig {
                 population: 6,
                 generations: 2,

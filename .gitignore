@@ -26,3 +26,6 @@ __pycache__/
 /reports/prompt9/raw/
 /reports/prompt9/logs/
 /reports/prompt9/*-run-manifest.csv
+
+# Fresh forge markets are rebuilt and checked by experiments/forge/fresh_markets.py.
+/data/forge/
