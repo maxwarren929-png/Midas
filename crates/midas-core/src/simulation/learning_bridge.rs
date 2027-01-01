@@ -55,8 +55,6 @@ impl SimulationEngine {
             &PolicyContext {
                 tradable,
                 current_allocations: &allocations,
-                maximum_asset_allocation: Self::neural_maximum_asset_allocation(agent),
-                target_adjustment_rate: self.config.brain.trading.target_adjustment_rate,
             },
             false,
             maximum_asset_allocation,

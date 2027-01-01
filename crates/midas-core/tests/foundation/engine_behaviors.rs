@@ -981,29 +981,3 @@ fn learning_scale_changes_training_but_not_reported_rewards() {
     assert_eq!(rewards(&plain), rewards(&scaled));
     assert_ne!(first_lifetime(&plain), first_lifetime(&scaled));
 }
-
-#[test]
-fn target_weight_policy_invests_from_the_first_step_and_checkpoints() {
-    let mut c = ppo_config();
-    c.brain.action_distribution.kind = midas_core::config::ActionDistributionKind::TargetWeightBeta;
-    c.brain.trading.maximum_trade_fraction = 1.0;
-    c.brain.traits.maximum_allocation.initial = 1.0;
-    c.learning.implementation = LearningKind::NoLearning;
-    c.validate().unwrap();
-    let data = loaded(&c);
-    let mut engine =
-        SimulationEngine::new(c.clone(), data.clone(), DatasetSplit::Training).unwrap();
-    engine.run_steps(3).unwrap();
-    for state in engine.agents() {
-        assert!(state.portfolio.cash >= 0.0);
-        assert!(state.portfolio.positions.iter().any(|p| p.quantity > 0.0));
-    }
-    let directory = tempfile::tempdir().unwrap();
-    let path = directory.path().join("target.bin");
-    engine.save_checkpoint(&path).unwrap();
-    let mut resumed = SimulationEngine::resume(c, data, &path).unwrap();
-    assert_eq!(
-        serde_json::to_value(resumed.run().unwrap()).unwrap(),
-        serde_json::to_value(engine.run().unwrap()).unwrap()
-    );
-}

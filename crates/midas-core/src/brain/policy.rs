@@ -1,12 +1,12 @@
-use super::impulse_beta::{bounded_impulse_beta_evaluation_with_order, target_weight_impulses};
+use super::impulse_beta::bounded_impulse_beta_evaluation_with_order;
 use super::{
     BrainGenome, LifetimeParameters, NeuralInput, NeuralModel, NeuralModelState,
     NeuralRuntimeState, PolicyEvaluation,
 };
 use crate::{
     MidasError, Result,
-    action::{ProposedAction, ProposedTradeImpulses},
-    config::{ActionDistributionKind, LearningConfig, OptimizerConfig},
+    action::ProposedAction,
+    config::{LearningConfig, OptimizerConfig},
     observation::Observation,
 };
 use rand::SeedableRng;
@@ -30,10 +30,6 @@ pub enum PolicyBlueprint {
 pub struct PolicyContext<'a> {
     pub tradable: &'a [bool],
     pub current_allocations: &'a [f64],
-    /// Per-asset weight cap honoured by target-weight neural policies.
-    pub maximum_asset_allocation: f64,
-    /// Fraction of the target-weight gap closed per step.
-    pub target_adjustment_rate: f64,
 }
 pub trait Policy: Send {
     fn propose_action(
@@ -179,32 +175,16 @@ impl Policy for NeuralPolicy {
             .map(|state| state.inference_steps as usize)
             .unwrap_or(0);
         let out = self.model.forward(&NeuralInput { observation: o })?;
-        let distribution = self.model.action_distribution();
-        let mut evaluation = bounded_impulse_beta_evaluation_with_order(
+        let evaluation = bounded_impulse_beta_evaluation_with_order(
             out,
             c.tradable,
             maximum_trade_fraction,
             stochastic,
             self.temperature,
             &mut self.rng,
-            &distribution,
+            &self.model.action_distribution(),
             order_offset,
         )?;
-        if distribution.kind == ActionDistributionKind::TargetWeightBeta
-            && let ProposedAction::TradeImpulses(latent) = &evaluation.proposed_action
-        {
-            evaluation.proposed_action = ProposedAction::TradeImpulses(ProposedTradeImpulses::new(
-                target_weight_impulses(
-                    &latent.impulses,
-                    c.tradable,
-                    c.current_allocations,
-                    c.maximum_asset_allocation,
-                    c.target_adjustment_rate,
-                    maximum_trade_fraction,
-                )?,
-                maximum_trade_fraction,
-            ));
-        }
         // Exploration is part of stochastic acting only. Deterministic
         // evaluation and critic bootstrap must be side-effect free so merely
         // asking for a diagnostic action cannot consume the temperature

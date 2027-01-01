@@ -426,17 +426,11 @@ fn ignored_learning_settings_are_reported() {
 }
 
 #[test]
-fn profit_settings_default_to_legacy_behavior_and_validate() {
+fn learning_scale_defaults_to_legacy_behavior_and_validates() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
     let config = Config::load(root.join("configs/default.toml")).unwrap();
     let encoded = serde_json::to_string(&config).unwrap();
     assert!(!encoded.contains("learning_scale"));
-    assert!(!encoded.contains("target_adjustment_rate"));
-    for rate in [0.0, 1.5, f64::NAN] {
-        let mut invalid = config.clone();
-        invalid.brain.trading.target_adjustment_rate = rate;
-        assert!(invalid.validate().is_err());
-    }
     for scale in [0.0, -1.0, f32::INFINITY] {
         let mut invalid = config.clone();
         invalid.reward.learning_scale = scale;

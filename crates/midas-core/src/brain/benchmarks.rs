@@ -244,8 +244,6 @@ mod tests {
                 &PolicyContext {
                     tradable: &[true, true, true],
                     current_allocations: &current,
-                    maximum_asset_allocation: 1.0,
-                    target_adjustment_rate: 1.0,
                 },
             )
             .unwrap();
@@ -257,8 +255,6 @@ mod tests {
                 &PolicyContext {
                     tradable: &[true, false, true],
                     current_allocations: &current,
-                    maximum_asset_allocation: 1.0,
-                    target_adjustment_rate: 1.0,
                 },
             )
             .unwrap();
@@ -271,8 +267,6 @@ mod tests {
                 &PolicyContext {
                     tradable: &[true, true, true],
                     current_allocations: &current,
-                    maximum_asset_allocation: 1.0,
-                    target_adjustment_rate: 1.0,
                 },
             )
             .unwrap();
