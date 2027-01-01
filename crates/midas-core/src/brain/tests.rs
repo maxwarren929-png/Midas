@@ -3,7 +3,7 @@ use super::head_training::autodiff_bptt_gradients;
 use super::impulse_beta::{
     beta_entropy, beta_entropy_derivative_alpha, beta_log_probability,
     beta_log_probability_derivative_alpha, beta_shapes, bounded_impulse_beta_evaluation,
-    evaluate_impulse_beta_sample,
+    evaluate_impulse_beta_sample, target_weight_impulses,
 };
 use super::*;
 use crate::{
@@ -616,6 +616,8 @@ fn deterministic_evaluation_does_not_decay_temperature() {
     let context = PolicyContext {
         tradable: &[true],
         current_allocations: &[1.0, 0.0],
+        maximum_asset_allocation: 1.0,
+        target_adjustment_rate: 1.0,
     };
     let before = match policy.snapshot().unwrap() {
         PolicySnapshot::Neural { temperature, .. } => temperature,
@@ -1348,4 +1350,55 @@ fn beta_entropy_gradient_matches_finite_difference() {
     let finite_difference =
         (shifted(raw_alpha + step) - shifted(raw_alpha - step)) / (2.0 * step as f64);
     assert!((analytic - finite_difference).abs() < 2e-3);
+}
+
+#[test]
+fn target_weight_neutral_latents_hold_equal_weight_and_close_the_gap() {
+    // Latent 0.5 (impulse 0) requests exactly one equal-weight slot.
+    let from_cash =
+        target_weight_impulses(&[0.0, 0.0], &[true, true], &[1.0, 0.0, 0.0], 1.0, 1.0, 0.5)
+            .unwrap();
+    assert_eq!(from_cash, vec![1.0, 1.0]);
+    let at_target =
+        target_weight_impulses(&[0.0, 0.0], &[true, true], &[0.0, 0.5, 0.5], 1.0, 1.0, 0.5)
+            .unwrap();
+    assert_eq!(at_target, vec![0.0, 0.0]);
+    // A partial adjustment rate closes only that share of the gap.
+    let partial =
+        target_weight_impulses(&[0.0, 0.0], &[true, true], &[1.0, 0.0, 0.0], 1.0, 0.1, 0.5)
+            .unwrap();
+    assert!(partial.iter().all(|value| (value - 0.1).abs() < 1e-12));
+}
+
+#[test]
+fn target_weights_never_exceed_full_investment_or_the_cap() {
+    let implied = |impulses: &[f64], tradable: &[bool], current: &[f64], cap: f64| {
+        target_weight_impulses(impulses, tradable, current, cap, 1.0, 1.0)
+            .unwrap()
+            .iter()
+            .zip(&current[1..])
+            .map(|(impulse, weight)| impulse + weight)
+            .collect::<Vec<_>>()
+    };
+    let cash = [1.0, 0.0, 0.0, 0.0];
+    let maximal = implied(&[1.0, 1.0, 1.0], &[true; 3], &cash, 1.0);
+    assert!((maximal.iter().sum::<f64>() - 1.0).abs() < 1e-12);
+    // Low latents leave cash idle instead of being renormalised away.
+    let defensive = implied(&[-1.0, -1.0, 0.0], &[true; 3], &cash, 1.0);
+    assert!((defensive.iter().sum::<f64>() - 1.0 / 3.0).abs() < 1e-12);
+    let capped = implied(&[1.0, -1.0, -1.0], &[true; 3], &cash, 0.25);
+    assert!((capped[0] - 0.25).abs() < 1e-12);
+    // An untradable holding is never traded and reduces what is allocable.
+    let locked = implied(
+        &[1.0, 1.0, 1.0],
+        &[false, true, true],
+        &[0.6, 0.4, 0.0, 0.0],
+        1.0,
+    );
+    assert!((locked[0] - 0.4).abs() < 1e-12);
+    assert!((locked.iter().sum::<f64>() - 1.0).abs() < 1e-12);
+    assert!(
+        target_weight_impulses(&[0.0], &[true], &[1.0], 1.0, 1.0, 1.0).is_err(),
+        "missing allocation must be rejected"
+    );
 }

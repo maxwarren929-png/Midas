@@ -92,4 +92,34 @@ impl Config {
             .to_hex()
             .to_string())
     }
+
+    /// Settings that load successfully but do not do what they appear to.
+    pub fn warnings(&self) -> Vec<String> {
+        let mut warnings = Vec::new();
+        if self.brain.policy != PolicyKind::BurnActorCritic
+            || self.learning.implementation != LearningKind::Ppo
+        {
+            return warnings;
+        }
+        for (name, configured, effective) in [
+            (
+                "learning_rate",
+                self.learning.learning_rate,
+                self.brain.traits.learning_rate.initial,
+            ),
+            (
+                "entropy_coefficient",
+                self.learning.entropy_coefficient,
+                self.brain.traits.entropy_coefficient.initial,
+            ),
+        ] {
+            if configured != effective {
+                warnings.push(format!(
+                    "learning.{name} = {configured} is ignored: every neural agent uses \
+                     brain.traits.{name}.initial = {effective}"
+                ));
+            }
+        }
+        warnings
+    }
 }

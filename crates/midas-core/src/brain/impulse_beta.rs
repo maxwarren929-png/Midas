@@ -2,7 +2,7 @@ use super::{NeuralOutput, PolicyActionSample, PolicyEvaluation};
 use crate::{
     MidasError, Result,
     action::{ProposedAction, ProposedTradeImpulses},
-    config::{ActionDistributionConfig, ActionDistributionKind, AssetOrder},
+    config::{ActionDistributionConfig, AssetOrder},
 };
 use rand_chacha::ChaCha8Rng;
 use rand_distr::{Beta, Distribution};
@@ -120,6 +120,67 @@ pub(super) fn bounded_impulse_beta_evaluation_with_order(
     })
 }
 
+/// Convert Beta latents into the trades that move the portfolio toward the
+/// weights they name. Each latent `u` requests `2u` equal-weight slots of the
+/// tradable universe; requests above full investment are scaled down and
+/// requests below it leave cash. The latent stays the PPO action, so its
+/// density is unchanged by this deterministic mapping.
+pub(super) fn target_weight_impulses(
+    impulses: &[f64],
+    tradable: &[bool],
+    current_allocations: &[f64],
+    maximum_asset_allocation: f64,
+    adjustment_rate: f64,
+    maximum_trade_fraction: f64,
+) -> Result<Vec<f64>> {
+    if impulses.len() != tradable.len() || current_allocations.len() != tradable.len() + 1 {
+        return Err(MidasError::Policy(
+            "target-weight action dimensions mismatch".into(),
+        ));
+    }
+    let active = tradable.iter().filter(|value| **value).count();
+    if active == 0 {
+        return Ok(vec![0.0; tradable.len()]);
+    }
+    // Holdings that cannot trade keep their weight; only the rest is allocable.
+    let locked = tradable
+        .iter()
+        .zip(&current_allocations[1..])
+        .filter_map(|(tradable, weight)| (!tradable).then_some(*weight))
+        .sum::<f64>();
+    let allocable = (1.0 - locked).max(0.0);
+    let slot = allocable / active as f64;
+    let mut targets = impulses
+        .iter()
+        .zip(tradable)
+        .map(|(impulse, tradable)| {
+            // `impulse` is `2u - 1`, so `impulse + 1` is the slot count `2u`.
+            if *tradable {
+                (impulse + 1.0) * slot
+            } else {
+                0.0
+            }
+        })
+        .collect::<Vec<_>>();
+    let requested = targets.iter().sum::<f64>();
+    if requested > allocable {
+        let scale = allocable / requested;
+        targets.iter_mut().for_each(|target| *target *= scale);
+    }
+    Ok(targets
+        .into_iter()
+        .zip(tradable)
+        .zip(&current_allocations[1..])
+        .map(|((target, tradable), current)| {
+            if !tradable {
+                return 0.0;
+            }
+            let gap = target.min(maximum_asset_allocation) - current;
+            (gap * adjustment_rate / maximum_trade_fraction).clamp(-1.0, 1.0)
+        })
+        .collect())
+}
+
 fn validate_distribution_inputs(
     output: &NeuralOutput,
     tradable: &[bool],
@@ -127,7 +188,7 @@ fn validate_distribution_inputs(
     temperature: f32,
     config: &ActionDistributionConfig,
 ) -> Result<()> {
-    if !matches!(config.kind, ActionDistributionKind::BoundedImpulseBeta)
+    if !config.kind.is_independent_beta()
         || !matches!(
             config.asset_order,
             AssetOrder::Stable | AssetOrder::EpisodeRotated

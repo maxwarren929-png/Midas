@@ -412,3 +412,34 @@ fn version_12_checkpoint_evaluation_is_byte_and_report_compatible() {
     );
     assert_eq!(fs::read(checkpoint).unwrap(), before);
 }
+
+#[test]
+fn ignored_learning_settings_are_reported() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let mut config = Config::load(root.join("configs/default.toml")).unwrap();
+    config.learning.implementation = midas_core::config::LearningKind::Ppo;
+    assert!(config.warnings().is_empty());
+    config.learning.learning_rate = 0.001;
+    let warnings = config.warnings();
+    assert_eq!(warnings.len(), 1);
+    assert!(warnings[0].contains("brain.traits.learning_rate.initial"));
+}
+
+#[test]
+fn profit_settings_default_to_legacy_behavior_and_validate() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let config = Config::load(root.join("configs/default.toml")).unwrap();
+    let encoded = serde_json::to_string(&config).unwrap();
+    assert!(!encoded.contains("learning_scale"));
+    assert!(!encoded.contains("target_adjustment_rate"));
+    for rate in [0.0, 1.5, f64::NAN] {
+        let mut invalid = config.clone();
+        invalid.brain.trading.target_adjustment_rate = rate;
+        assert!(invalid.validate().is_err());
+    }
+    for scale in [0.0, -1.0, f32::INFINITY] {
+        let mut invalid = config.clone();
+        invalid.reward.learning_scale = scale;
+        assert!(invalid.validate().is_err());
+    }
+}

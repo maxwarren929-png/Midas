@@ -27,6 +27,9 @@ struct Args {
     /// Stop after this many committed simulation steps instead of completing the split.
     #[arg(long)]
     steps: Option<usize>,
+    /// Consecutive training passes; lifetime weights carry over between passes.
+    #[arg(long, default_value_t = 1, conflicts_with_all = ["steps", "evaluate_checkpoint"])]
+    passes: usize,
     /// Override the configured population size for a controlled diagnostic run.
     #[arg(long)]
     population_size: Option<usize>,
@@ -262,6 +265,7 @@ fn main() -> Result<()> {
     }
     let experiment = json!({
         "requested_steps": args.steps,
+        "passes": args.passes,
         "population_size": config.simulation.population_size,
         "bankruptcy_threshold": config.simulation.bankruptcy_threshold,
         "seed": config.simulation.seed,
@@ -297,7 +301,7 @@ fn main() -> Result<()> {
         engine.run_steps(steps)?;
         engine.report()
     } else {
-        engine.run()?
+        engine.run_passes(args.passes)?
     };
 
     if let Some(checkpoint) = &args.checkpoint {

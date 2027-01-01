@@ -902,3 +902,108 @@ fn neural_memory_resets_and_genome_validates_full_schema() {
     };
     assert_eq!(state[0], 0.0);
 }
+
+fn ppo_config() -> Config {
+    let mut c = config();
+    c.brain.policy = PolicyKind::BurnActorCritic;
+    c.learning.implementation = LearningKind::Ppo;
+    c.learning.rollout_length = 4;
+    c.learning.minibatch_size = 2;
+    c.learning.sequence_length = 2;
+    c.checkpoint.every_steps = 0;
+    c
+}
+
+fn first_lifetime(engine: &SimulationEngine) -> midas_core::brain::LifetimeParameters {
+    let id = engine.agents().next().unwrap().id;
+    engine.agent_lifetime_parameters(id).unwrap().unwrap()
+}
+
+#[test]
+fn training_passes_carry_weights_and_restart_economics() {
+    let c = ppo_config();
+    let data = loaded(&c);
+    let mut engine =
+        SimulationEngine::new(c.clone(), data.clone(), DatasetSplit::Training).unwrap();
+    assert!(
+        engine.begin_training_pass().is_err(),
+        "a pass cannot start before the previous one completes"
+    );
+    engine.run().unwrap();
+    let after_one = first_lifetime(&engine);
+    engine.begin_training_pass().unwrap();
+    assert_eq!(engine.lifecycle(), SimulationLifecycle::Initialized);
+    assert_eq!(first_lifetime(&engine), after_one);
+    for state in engine.agents() {
+        assert_eq!(state.age, 0);
+        assert_eq!(state.portfolio.cash, c.simulation.starting_cash);
+        assert_eq!(state.portfolio.cumulative_turnover, 0.0);
+        assert_eq!(state.maximum_drawdown, 0.0);
+    }
+    let report = engine.run().unwrap();
+    assert_ne!(first_lifetime(&engine), after_one);
+    // Metrics describe only the final pass.
+    for (_, metrics) in &report.agents {
+        assert_eq!(metrics.starting_net_worth, c.simulation.starting_cash);
+        assert!(metrics.survival_days as usize <= report.steps);
+    }
+
+    let mut combined = SimulationEngine::new(c, data, DatasetSplit::Training).unwrap();
+    combined.run_passes(2).unwrap();
+    assert_eq!(first_lifetime(&combined), first_lifetime(&engine));
+    assert!(combined.run_passes(0).is_err());
+}
+
+#[test]
+fn learning_scale_changes_training_but_not_reported_rewards() {
+    let rewards = |engine: &SimulationEngine| {
+        engine
+            .domain_events
+            .iter()
+            .filter_map(|event| match event {
+                DomainEvent::Valuation { reward, .. } => Some(*reward),
+                _ => None,
+            })
+            .collect::<Vec<_>>()
+    };
+    let run = |scale: f32| {
+        let mut c = ppo_config();
+        c.learning.rollout_length = 6;
+        c.reward.learning_scale = scale;
+        let data = loaded(&c);
+        let mut engine = SimulationEngine::new(c, data, DatasetSplit::Training).unwrap();
+        // Stop on the step whose update first changes the weights, so both runs
+        // have acted identically up to this point.
+        engine.run_steps(6).unwrap();
+        engine
+    };
+    let (plain, scaled) = (run(1.0), run(100.0));
+    assert_eq!(rewards(&plain), rewards(&scaled));
+    assert_ne!(first_lifetime(&plain), first_lifetime(&scaled));
+}
+
+#[test]
+fn target_weight_policy_invests_from_the_first_step_and_checkpoints() {
+    let mut c = ppo_config();
+    c.brain.action_distribution.kind = midas_core::config::ActionDistributionKind::TargetWeightBeta;
+    c.brain.trading.maximum_trade_fraction = 1.0;
+    c.brain.traits.maximum_allocation.initial = 1.0;
+    c.learning.implementation = LearningKind::NoLearning;
+    c.validate().unwrap();
+    let data = loaded(&c);
+    let mut engine =
+        SimulationEngine::new(c.clone(), data.clone(), DatasetSplit::Training).unwrap();
+    engine.run_steps(3).unwrap();
+    for state in engine.agents() {
+        assert!(state.portfolio.cash >= 0.0);
+        assert!(state.portfolio.positions.iter().any(|p| p.quantity > 0.0));
+    }
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("target.bin");
+    engine.save_checkpoint(&path).unwrap();
+    let mut resumed = SimulationEngine::resume(c, data, &path).unwrap();
+    assert_eq!(
+        serde_json::to_value(resumed.run().unwrap()).unwrap(),
+        serde_json::to_value(engine.run().unwrap()).unwrap()
+    );
+}

@@ -55,6 +55,8 @@ impl SimulationEngine {
             &PolicyContext {
                 tradable,
                 current_allocations: &allocations,
+                maximum_asset_allocation: Self::neural_maximum_asset_allocation(agent),
+                target_adjustment_rate: self.config.brain.trading.target_adjustment_rate,
             },
             false,
             maximum_asset_allocation,
@@ -116,7 +118,7 @@ impl SimulationEngine {
             log_probability,
             temperature,
             value_estimate,
-            reward,
+            reward: reward * self.config.reward.learning_scale,
             next_value,
             done,
             truncated: false,
@@ -138,7 +140,7 @@ impl SimulationEngine {
                 penalty: self.config.reward.invalid_action_penalty,
             });
         }
-        let mut learning_breakdown = reward_breakdown;
+        let mut learning_breakdown = reward_breakdown.scaled(self.config.reward.learning_scale);
         if self.config.turnover_constraint.is_some() {
             learning_breakdown.turnover_basis = normalized_turnover_cost;
         }

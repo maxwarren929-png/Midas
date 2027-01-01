@@ -18,6 +18,21 @@ pub struct RewardConfig {
     pub clip_min: f32,
     #[serde(default = "default_reward_clip_max")]
     pub clip_max: f32,
+    /// Multiplier applied to the clipped reward only where it enters the
+    /// learner. Daily log returns are ~1e-2, far below the output scale of an
+    /// untrained critic; without scaling, critic noise dominates advantages.
+    /// Accounting, metrics, and fitness always use the unscaled reward.
+    #[serde(
+        default = "default_learning_scale",
+        skip_serializing_if = "is_default_learning_scale"
+    )]
+    pub learning_scale: f32,
+}
+fn default_learning_scale() -> f32 {
+    1.0
+}
+fn is_default_learning_scale(value: &f32) -> bool {
+    *value == default_learning_scale()
 }
 fn default_bankruptcy_penalty() -> f32 {
     1.0
@@ -38,6 +53,7 @@ impl Default for RewardConfig {
             bankruptcy_penalty: 1.0,
             clip_min: -5.0,
             clip_max: 5.0,
+            learning_scale: default_learning_scale(),
         }
     }
 }
@@ -75,6 +91,9 @@ impl RewardConfig {
             if !value.is_finite() || value < 0.0 {
                 return bad(&format!("{name} must be finite and non-negative"));
             }
+        }
+        if !self.learning_scale.is_finite() || self.learning_scale <= 0.0 {
+            return bad("reward.learning_scale must be finite and positive");
         }
         if !self.clip_min.is_finite() || !self.clip_max.is_finite() {
             return bad("reward clip bounds must be finite");

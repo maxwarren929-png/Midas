@@ -38,10 +38,8 @@ impl BrainConfig {
         {
             return bad("brain architecture dimensions must be positive");
         }
-        if !matches!(
-            self.action_distribution.kind,
-            ActionDistributionKind::BoundedImpulseBeta
-        ) || !self.action_distribution.minimum_shape.is_finite()
+        if !self.action_distribution.kind.is_independent_beta()
+            || !self.action_distribution.minimum_shape.is_finite()
             || !self.action_distribution.maximum_shape.is_finite()
             || !self.action_distribution.latent_epsilon.is_finite()
             || self.action_distribution.minimum_shape <= 0.0
@@ -56,6 +54,12 @@ impl BrainConfig {
             || self.trading.maximum_trade_fraction > 1.0
         {
             return bad("brain.trading.maximum_trade_fraction must be in (0, 1]");
+        }
+        if !self.trading.target_adjustment_rate.is_finite()
+            || self.trading.target_adjustment_rate <= 0.0
+            || self.trading.target_adjustment_rate > 1.0
+        {
+            return bad("brain.trading.target_adjustment_rate must be in (0, 1]");
         }
         self.momentum.validate()?;
         for (name, value) in [
@@ -93,7 +97,7 @@ pub enum Activation {
     Silu,
 }
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PolicyKind {
     Cash,
@@ -148,6 +152,18 @@ pub enum ActionDistributionKind {
     BoundedImpulseBeta,
     #[serde(rename = "bounded_stick_breaking")]
     BoundedStickBreaking,
+    /// Same Beta latents as `BoundedImpulseBeta`, but each latent names a
+    /// target portfolio weight instead of an open-ended trade. A latent of 0.5
+    /// is one equal-weight slot, so an uninformed policy holds the market
+    /// rather than drifting into positions.
+    TargetWeightBeta,
+}
+
+impl ActionDistributionKind {
+    /// Whether the kind is implemented by the independent Beta policy head.
+    pub fn is_independent_beta(self) -> bool {
+        matches!(self, Self::BoundedImpulseBeta | Self::TargetWeightBeta)
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -205,16 +221,30 @@ impl Default for ActionDistributionConfig {
 pub struct TradingConfig {
     #[serde(default = "default_maximum_trade_fraction")]
     pub maximum_trade_fraction: f64,
+    /// Fraction of the gap to the target weight closed per step. Only used by
+    /// `target_weight_beta`; values below one trade less on daily noise.
+    #[serde(
+        default = "default_target_adjustment_rate",
+        skip_serializing_if = "is_default_target_adjustment_rate"
+    )]
+    pub target_adjustment_rate: f64,
 }
 
 fn default_maximum_trade_fraction() -> f64 {
     0.05
+}
+fn default_target_adjustment_rate() -> f64 {
+    1.0
+}
+fn is_default_target_adjustment_rate(value: &f64) -> bool {
+    *value == default_target_adjustment_rate()
 }
 
 impl Default for TradingConfig {
     fn default() -> Self {
         Self {
             maximum_trade_fraction: default_maximum_trade_fraction(),
+            target_adjustment_rate: default_target_adjustment_rate(),
         }
     }
 }

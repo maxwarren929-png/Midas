@@ -37,6 +37,22 @@ pub struct RewardBreakdown {
     pub clipped_total: f32,
 }
 
+impl RewardBreakdown {
+    /// Scale every reward-valued term, leaving the raw penalty bases in their
+    /// natural units so turnover constraints keep their meaning.
+    pub(crate) fn scaled(mut self, scale: f32) -> Self {
+        let factor = f64::from(scale);
+        self.raw_log_return *= factor;
+        self.drawdown_penalty *= factor;
+        self.turnover_penalty *= factor;
+        self.invalid_action_penalty *= factor;
+        self.bankruptcy_penalty *= factor;
+        self.unclipped_total *= factor;
+        self.clipped_total *= scale;
+        self
+    }
+}
+
 pub trait RewardFunction: Send + Sync {
     fn reward(&self, context: &RewardContext) -> Result<f32>;
     fn breakdown(&self, context: &RewardContext) -> Result<RewardBreakdown> {

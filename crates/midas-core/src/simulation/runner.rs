@@ -1,4 +1,7 @@
-use crate::{MidasError, Result, metrics::AllocationStats};
+use crate::{
+    MidasError, Result,
+    metrics::{AllocationStats, MetricsCollector},
+};
 
 use super::{
     DomainEvent, SimulationEngine, SimulationLifecycle, SimulationReport,
@@ -44,6 +47,56 @@ impl SimulationEngine {
         let date = self.features.last().expect("validated features").date;
         self.emit(DomainEvent::TimelineCompleted { date });
         Ok(self.report())
+    }
+
+    /// Rewind a completed run to the start of its split for another training
+    /// pass. Living agents keep their trained lifetime parameters, optimizer
+    /// moments, and learner state; portfolios, recurrent memory, exploration
+    /// temperature, and metrics restart so each pass is scored on its own.
+    /// Re-running `simulate` does not do this: it builds a fresh population.
+    pub fn begin_training_pass(&mut self) -> Result<()> {
+        if self.lifecycle != SimulationLifecycle::Completed {
+            return Err(MidasError::Config(
+                "another training pass requires a completed run".into(),
+            ));
+        }
+        let birth_date = self.features[0].date;
+        let starting_cash = self.config.simulation.starting_cash;
+        for agent in self.agents.iter_mut().filter(|agent| agent.state.alive) {
+            agent.state.begin_episode(birth_date, starting_cash);
+            agent.policy.reset_episode_state();
+        }
+        self.metrics = MetricsCollector::default();
+        self.domain_events.clear();
+        self.report_traces.clear();
+        self.next_step = 0;
+        self.lifecycle = SimulationLifecycle::Initialized;
+        let living = self
+            .agents
+            .iter()
+            .filter(|agent| agent.state.alive)
+            .map(|agent| agent.state.id)
+            .collect::<Vec<_>>();
+        for agent_id in living {
+            self.emit(DomainEvent::AgentBorn {
+                agent_id,
+                date: birth_date,
+            });
+        }
+        Ok(())
+    }
+
+    /// Run `passes` complete passes over the split, learning throughout.
+    pub fn run_passes(&mut self, passes: usize) -> Result<SimulationReport> {
+        if passes == 0 {
+            return Err(MidasError::Config("passes must be positive".into()));
+        }
+        let mut report = self.run()?;
+        for _ in 1..passes {
+            self.begin_training_pass()?;
+            report = self.run()?;
+        }
+        Ok(report)
     }
 
     pub fn run_steps(&mut self, count: usize) -> Result<()> {

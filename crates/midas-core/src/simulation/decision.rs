@@ -417,6 +417,14 @@ impl SimulationEngine {
         Ok(())
     }
 
+    pub(super) fn neural_maximum_asset_allocation(agent: &Agent) -> f64 {
+        agent
+            .state
+            .genome
+            .as_ref()
+            .map_or(1.0, |genome| f64::from(genome.traits.maximum_allocation))
+    }
+
     pub(super) fn neural_maximum_trade_fraction(&self, agent: &Agent) -> f64 {
         let configured = self.config.brain.trading.maximum_trade_fraction;
         agent
@@ -508,6 +516,8 @@ impl SimulationEngine {
             &PolicyContext {
                 tradable,
                 current_allocations: allocations,
+                maximum_asset_allocation: Self::neural_maximum_asset_allocation(agent),
+                target_adjustment_rate: self.config.brain.trading.target_adjustment_rate,
             },
             stochastic,
             evaluation_cap,

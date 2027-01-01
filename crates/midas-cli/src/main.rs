@@ -40,6 +40,10 @@ enum Command {
         /// Omitting it preserves the normal run-to-completion behavior.
         #[arg(long)]
         steps: Option<usize>,
+        /// Consecutive passes over the split. Trained weights carry over, which
+        /// invoking `simulate` repeatedly does not do.
+        #[arg(long, default_value_t = 1, conflicts_with = "steps")]
+        passes: usize,
     },
     Resume {
         #[arg(long)]
@@ -134,15 +138,19 @@ fn main() -> Result<()> {
             split,
             checkpoint,
             steps,
+            passes,
         } => {
             let c = Config::load(&config)?;
+            for warning in c.warnings() {
+                eprintln!("warning: {warning}");
+            }
             let d = PolarsDataSource.load(&c)?;
             let mut engine = SimulationEngine::new(c, d, split.into())?;
             let report = if let Some(steps) = steps {
                 engine.run_steps(steps)?;
                 engine.report()
             } else {
-                engine.run()?
+                engine.run_passes(passes)?
             };
             if let Some(path) = checkpoint {
                 engine.save_checkpoint(path)?

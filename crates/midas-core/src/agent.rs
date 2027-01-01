@@ -50,6 +50,24 @@ pub struct AgentState {
     pub reward_trend: f64,
 }
 impl AgentState {
+    /// Restart economic and reward-tracking state for a new pass or episode
+    /// while preserving identity, genome, and ancestry.
+    pub(crate) fn begin_episode(&mut self, birth_date: NaiveDate, starting_cash: f64) {
+        let assets = self.portfolio.positions.len();
+        self.birth_date = birth_date;
+        self.age = 0;
+        self.portfolio = Portfolio::new(starting_cash, assets);
+        self.maximum_net_worth = starting_cash;
+        self.maximum_drawdown = 0.0;
+        self.total_policy_failures = 0;
+        self.consecutive_policy_failures = 0;
+        self.reward_ema = 0.0;
+        self.reward_variance_ema = 0.0;
+        self.last_reward = 0.0;
+        self.short_reward_ema = 0.0;
+        self.long_reward_ema = 0.0;
+        self.reward_trend = 0.0;
+    }
     pub fn update_reward_statistics(&mut self, reward: f32) {
         let reward = f64::from(reward);
         self.last_reward = reward;

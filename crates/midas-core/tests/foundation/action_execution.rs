@@ -139,6 +139,8 @@ fn random_and_malicious_proposals_cannot_bypass_concentration() {
             &midas_core::brain::PolicyContext {
                 tradable: &[true, true, true],
                 current_allocations: &[1.0, 0.0, 0.0, 0.0],
+                maximum_asset_allocation: 1.0,
+                target_adjustment_rate: 1.0,
             },
         )
         .unwrap();
